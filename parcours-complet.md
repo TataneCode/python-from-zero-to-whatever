@@ -15,6 +15,7 @@ Parcours d'apprentissage guidé, construit à partir de la roadmap [roadmap.sh �
 1. [Setup Linux](#setup-sous-linux-python-vscodium) ou [Setup Windows](#setup-sous-windows-python-vscodium) : Python 3, pip, venv.
 2. [Configuration de VSCodium](#vscodium-configuration-pour-la-data-analysis) (IDE cible du parcours).
 3. Installer les bibliothèques : `pip install -r requirements.txt` dans ton venv.
+4. [Initie Git](#initiation-a-git-versionner-son-code) pour versionner tes projets (un commit par étape qui marche).
 
 ## 📚 Les leçons (dans l'ordre de la roadmap) {#les-lecons-dans-l-ordre-de-la-roadmap}
 
@@ -62,8 +63,9 @@ Avant toute leçon, prépare ta machine. L'ordre recommandé :
 
 1. [Installation sous Linux](#setup-sous-linux-python-vscodium) ou [sous Windows](#setup-sous-windows-python-vscodium) : Python 3 + pip + venv.
 2. [Configuration de VSCodium](#vscodium-configuration-pour-la-data-analysis) : l'IDE cible pour tout le parcours.
-3. Crée un dossier de projet dédié, par exemple `~/projets/python-data-analysis/`, et un environnement virtuel à l'intérieur (voir les guides OS).
-4. Installe les bibliothèques du parcours : `pip install -r requirements.txt` (fichier à la racine du dépôt).
+3. [Initie Git](#initiation-a-git-versionner-son-code) : versionne ton code avec un commit par étape qui marche (indispensable pour les projets solo).
+4. Crée un dossier de projet dédié, par exemple `~/projets/python-data-analysis/`, et un environnement virtuel à l'intérieur (voir les guides OS).
+5. Installe les bibliothèques du parcours : `pip install -r requirements.txt` (fichier à la racine du dépôt).
 
 ## Vérification rapide {#verification-rapide}
 
@@ -81,6 +83,86 @@ python -c "import numpy, pandas; print(numpy.__version__, pandas.__version__)"
 - **Google Colab** : notebooks en ligne gratuits avec GPU, rien à installer (compte Google requis).
 
 Passe ensuite au [module 01 — les fondamentaux de Python](#01-fondamentaux-de-python).
+
+
+---
+
+<!-- source : 00-setup/git.md -->
+
+# Initiation à Git (versionner son code) {#initiation-a-git-versionner-son-code}
+
+## Objectifs {#objectifs}
+
+- Installer et configurer `git` avec ton identité.
+- Créer un dépôt, suivre les fichiers et **committer par étapes qui marchent**.
+- Comprendre branches et remote, puis pousser sur GitHub.
+
+Git est indispensable dès les [projets solo](#projets-solo-a-realiser-sans-ia) : la règle y est « un commit par étape qui marche ».
+
+## 1. Installer et configurer {#1-installer-et-configurer}
+
+```bash
+# Linux (Debian/Ubuntu)
+sudo apt install git
+
+# Windows : winget install Git.Git
+
+git config --global user.name "Ton Nom"
+git config --global user.email "ton@email.fr"
+git config --global init.defaultBranch main
+```
+
+## 2. Le cycle de base {#2-le-cycle-de-base}
+
+```bash
+mkdir mon-projet && cd mon-projet
+git init                          # initialise le dépôt local
+
+# après avoir écrit du code qui fonctionne :
+git add mon_script.py             # prépare un fichier pour le commit
+git commit -m "Lit le CSV et affiche le total"   # fige une étape qui marche
+
+git status                        # voit ce qui a changé
+git log --oneline                 # historique des commits
+```
+
+Bonnes pratiques :
+
+- Un commit = **une étape qui fonctionne**, avec un message explicite.
+- Ne committe jamais de secrets (`.env`, clés) ni de dossier `.venv/` : le [`.gitignore`](https://git-scm.com/docs/gitignore) du dépôt du parcours les exclut déjà.
+- `git add -p` permet de ne committer que certaines modifications d'un fichier.
+
+## 3. Branches et remote GitHub {#3-branches-et-remote-github}
+
+```bash
+git checkout -b ma-fonctionnalite   # crée et passe sur une branche
+# ... du travail, des commits ...
+git checkout main                   # revient sur la branche principale
+```
+
+Pour publier sur GitHub :
+
+1. Crée un dépôt **vide** sur [github.com/new](https://github.com/new) (sans README ni .gitignore).
+2. Relie-le et pousse :
+
+```bash
+git remote add origin https://github.com/<toi>/<depot>.git
+git push -u origin main
+```
+
+Ensuite, pour chaque nouvelle fonctionnalité : une branche `ma-fonctionnalite`, des commits, `git push -u origin ma-fonctionnalite`, puis une **pull request** sur GitHub pour relire et fusionner.
+
+## Exercices (à faire seul) {#exercices-a-faire-seul}
+
+1. Initialise un dépôt git dans le dossier de ton projet du module 03, configure ton identité, et fais un premier commit avec ton script.
+2. Fais trois commits successifs (lecture du CSV, calcul du total, graphique) en vérifiant `git log --oneline` à chaque fois.
+3. Crée un dépôt GitHub vide, pousse ton projet dessus, puis crée une branche `experiment` avec un commit et une pull request vers `main`.
+
+## Pour aller plus loin {#pour-aller-plus-loin}
+
+- [Git — documentation officielle](https://git-scm.com/doc)
+- [GitHub Skills — introduction à Git](https://skills.github.com/)
+- [Pro Git (livre gratuit)](https://git-scm.com/book/fr/v2)
 
 
 ---
@@ -240,14 +322,14 @@ Vérification : la barre d'état en bas à gauche affiche `Python 3.x.x ('.venv'
 
 ```json
 {
-  "python.defaultInterpreterPath": ".venv/bin/python",
-  "python.terminal.activateEnvironment": true,
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "python.terminal.activateEnvInCurrentTerminal": true,
   "editor.formatOnSave": true,
   "jupyter.askForKernelRestart": false
 }
 ```
 
-> Sur Windows, remplace `python.defaultInterpreterPath` par `.\.venv\Scripts\python.exe` (chemin relatif au dossier ouvert).
+> Sur Windows, remplace `python.defaultInterpreterPath` par `${workspaceFolder}\.venv\Scripts\python.exe`.
 
 Tu es prêt·e : passe au [module 01 — fondamentaux de Python](#01-fondamentaux-de-python).
 
@@ -365,6 +447,7 @@ Avant d'analyser des données, il faut maîtriser les bases du langage. Ce modul
 3. [Contrôle de flux](#lecon-3-controle-de-flux-conditions-et-boucles) — conditions `if/elif/else`, boucles `for`/`while`, `break`/`continue`.
 4. [Fonctions](#lecon-4-fonctions) — définition, `*args`/`**kwargs`, fonctions lambda, fonctions intégrées utiles, fonctions vs méthodes.
 5. [Compréhensions et manipulation de chaînes](#lecon-5-comprehensions-de-listes-et-manipulation-de-chaines) — list comprehensions, `print`, opérations courantes sur les strings.
+6. [Gestion des erreurs](#lecon-6-gestion-des-erreurs-avec-try-except) — `try`/`except`, exceptions fréquentes, `raise`.
 
 ## À la fin du module tu sauras {#a-la-fin-du-module-tu-sauras}
 
@@ -383,7 +466,7 @@ Module suivant : [02 — Gestion des packages](#02-gestion-des-packages-et-des-e
 
 # Leçon 1 — Types de données et opérateurs {#lecon-1-types-de-donnees-et-operateurs}
 
-## Objectifs {#objectifs}
+## Objectifs {#objectifs-1}
 
 - Connaître les 4 types de base : `int`, `float`, `bool`, `str`.
 - Savoir convertir un type en un autre (`int()`, `float()`, `str()`, `bool()`).
@@ -453,14 +536,14 @@ print(f"Bonjour {nom}, tu as {age} ans")   # f-string (recommandé)
 print("L'année prochaine tu auras", age + 1, "ans")
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul}
+## Exercices (à faire seul) {#exercices-a-faire-seul-1}
 
 1. Demande à l'utilisateur son année de naissance (`input()`), calcule et affiche son âge approximatif.
 2. Demande un prix HT et un taux de TVA (ex. 20), affiche le prix TTC.
 3. Écris une fonction `est_pair(n)` qui renvoie `True` si `n` est pair (utilise `%`).
 4. Demande trois notes, affiche la moyenne avec 2 décimales (`print(f"{moyenne:.2f}")`).
 
-## Pour aller plus loin {#pour-aller-plus-loin}
+## Pour aller plus loin {#pour-aller-plus-loin-1}
 
 - [Tutoriel officiel — nombres](https://docs.python.org/fr/3/tutorial/introduction.html#numbers)
 - `input()` renvoie toujours une `str` : pense à convertir.
@@ -472,7 +555,7 @@ print("L'année prochaine tu auras", age + 1, "ans")
 
 # Leçon 2 — Structures de données {#lecon-2-structures-de-donnees}
 
-## Objectifs {#objectifs-1}
+## Objectifs {#objectifs-2}
 
 - Créer et manipuler **listes**, **tuples**, **sets** et **dictionnaires**.
 - Choisir la bonne structure selon le besoin.
@@ -541,14 +624,14 @@ for cle, valeur in personne.items():
 | Savoir si un élément est présent / supprimer les doublons | `set` |
 | Associer une valeur à une clé (fiche, enregistrement) | `dict` |
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-1}
+## Exercices (à faire seul) {#exercices-a-faire-seul-2}
 
 1. Crée une liste de 5 prénoms, affiche le premier et le dernier, ajoute-en un sixième, trie la liste (`ma_liste.sort()`).
 2. À partir d'une liste de nombres avec doublons, crée un `set` et affiche combien de valeurs uniques il contient.
 3. Crée un dictionnaire représentant un livre (`titre`, `auteur`, `annee`, `prix`), affiche le prix, puis ajoute la clé `lu` (True/False).
 4. Compte les occurrences de chaque lettre dans une phrase (indice : dictionnaire + boucle `for`).
 
-## Pour aller plus loin {#pour-aller-plus-loin-1}
+## Pour aller plus loin {#pour-aller-plus-loin-2}
 
 - [Tutoriel officiel — structures de données](https://docs.python.org/fr/3/tutorial/datastructures.html)
 
@@ -559,7 +642,7 @@ for cle, valeur in personne.items():
 
 # Leçon 3 — Contrôle de flux (conditions et boucles) {#lecon-3-controle-de-flux-conditions-et-boucles}
 
-## Objectifs {#objectifs-2}
+## Objectifs {#objectifs-3}
 
 - Écrire des conditions avec `if / elif / else`.
 - Parcourir des collections avec `for`.
@@ -623,7 +706,7 @@ for n in range(10):
     print(n)            # affiche 0,1,2,4,5,6
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-2}
+## Exercices (à faire seul) {#exercices-a-faire-seul-3}
 
 1. Demande un nombre, affiche s'il est positif, négatif ou nul.
 2. Affiche la table de multiplication de 7 (de 1 à 10) avec une boucle.
@@ -631,7 +714,7 @@ for n in range(10):
 4. Trouve le plus grand nombre d'une liste avec une boucle (indice : variable `max` initialisée au premier élément).
 5. Boucle infinie contrôlée : demande un mot de passe jusqu'à ce qu'il soit correct (`while True` + `break`).
 
-## Pour aller plus loin {#pour-aller-plus-loin-2}
+## Pour aller plus loin {#pour-aller-plus-loin-3}
 
 - [Tutoriel officiel — contrôle de flux](https://docs.python.org/fr/3/tutorial/controlflow.html)
 
@@ -642,7 +725,7 @@ for n in range(10):
 
 # Leçon 4 — Fonctions {#lecon-4-fonctions}
 
-## Objectifs {#objectifs-3}
+## Objectifs {#objectifs-4}
 
 - Définir ses propres fonctions avec `def`.
 - Utiliser les paramètres positionnels, `*args` et `**kwargs`.
@@ -727,7 +810,7 @@ print(len(texte))        # fonction : 7
 print(texte.upper())     # méthode : "BONJOUR"
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-3}
+## Exercices (à faire seul) {#exercices-a-faire-seul-4}
 
 1. Écris `moyenne(notes)` qui renvoie la moyenne d'une liste (sans `sum` si tu veux t'entraîner, avec sinon).
 2. Écris `statistiques(notes)` qui renvoie `(min, max, moyenne)` sous forme de tuple.
@@ -735,7 +818,7 @@ print(texte.upper())     # méthode : "BONJOUR"
 4. Utilise `sorted` avec une `lambda` pour trier une liste de dictionnaires de livres par prix croissant.
 5. Écris une fonction `fibonacci(n)` qui renvoie les `n` premiers termes de la suite de Fibonacci.
 
-## Pour aller plus loin {#pour-aller-plus-loin-3}
+## Pour aller plus loin {#pour-aller-plus-loin-4}
 
 - [Tutoriel officiel — définir des fonctions](https://docs.python.org/fr/3/tutorial/controlflow.html#defining-functions)
 - [Built-in functions](https://docs.python.org/fr/3/library/functions.html)
@@ -747,7 +830,7 @@ print(texte.upper())     # méthode : "BONJOUR"
 
 # Leçon 5 — Compréhensions de listes et manipulation de chaînes {#lecon-5-comprehensions-de-listes-et-manipulation-de-chaines}
 
-## Objectifs {#objectifs-4}
+## Objectifs {#objectifs-5}
 
 - Écrire des listes en une ligne avec les **list comprehensions**.
 - Manipuler les chaînes : casse, découpage, recherche, remplacement, jointure.
@@ -796,21 +879,119 @@ note = 15.5
 print(f"{nom} a eu {note}")            # Alice a eu 15.5
 print(f"{nom} a eu {note:.1f}")        # Alice a eu 15.5 (1 décimale)
 print(f"{note:.2f}")                   # 15.50
-print(f"{1234567:,}")                  # 1,234,567 (séparateur de milliers, selon locale)
+print(f"{1234567:,}")                  # 1,234,567 (séparateur de milliers, toujours la virgule)
+print(f"{1234567:n}")                  # sensible à la locale (ex. 1 234 567 en France)
 print(f"{0.95:.0%}")                   # 95% (pourcentage)
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-4}
+## Exercices (à faire seul) {#exercices-a-faire-seul-5}
 
 1. À partir d'une liste de températures en Celsius, crée deux listes par comprehension : une en Fahrenheit, et une ne contenant que celles au-dessus de 25 °C.
 2. Demande une phrase à l'utilisateur, compte combien de voyelles elle contient (comprehension + `in "aeiouy"`).
 3. Transforme une liste de noms propres en une seule chaîne séparée par des virgules, en mettant la première lettre en majuscule (`str.capitalize()`).
 4. À partir d'une liste de phrases, crée un dictionnaire `{phrase: nombre_de_mots}` par dict comprehension.
 
-## Pour aller plus loin {#pour-aller-plus-loin-4}
+## Pour aller plus loin {#pour-aller-plus-loin-5}
 
 - [Tutoriel officiel — comprehensions](https://docs.python.org/fr/3/tutorial/datastructures.html#list-comprehensions)
 - [Méthodes des chaînes](https://docs.python.org/fr/3/library/stdtypes.html#string-methods)
+
+Module suivant : [02 — Gestion des packages](#02-gestion-des-packages-et-des-environnements).
+
+
+---
+
+<!-- source : 01-fondamentaux/06-gestion-erreurs.md -->
+
+# Leçon 6 — Gestion des erreurs avec `try / except` {#lecon-6-gestion-des-erreurs-avec-try-except}
+
+## Objectifs {#objectifs-6}
+
+- Attraper les erreurs avec `try` / `except` au lieu de laisser le programme planter.
+- Choisir l'exception adaptée et n'attraper que celles qu'on sait traiter.
+- Utiliser `else` et `finally`.
+- Lever ses propres exceptions avec `raise`.
+
+## Attraper une erreur {#attraper-une-erreur}
+
+Sans protection, une conversion impossible fait planter le programme :
+
+```python
+age = int(input("Ton âge : "))   # ValueError si l'utilisateur tape "vingt"
+```
+
+Avec `try / except`, on réagit proprement :
+
+```python
+try:
+    age = int(input("Ton âge : "))
+except ValueError:
+    print("Merci de saisir un nombre entier.")
+else:
+    print(f"L'année prochaine, tu auras {age + 1} ans.")  # seulement si pas d'erreur
+finally:
+    print("Fin de la saisie.")  # toujours exécuté, erreur ou non
+```
+
+- `except` : code exécuté **uniquement en cas d'erreur**.
+- `else` : code exécuté **si aucune erreur** n'a eu lieu.
+- `finally` : code exécuté **dans tous les cas** (utile pour fermer une ressource).
+
+## N'attrape que les exceptions prévues {#n-attrape-que-les-exceptions-prevues}
+
+`except:` seul (sans type) attrape **toutes** les erreurs, y compris celles qu'on ne sait pas traiter. Préfère toujours une exception précise :
+
+```python
+try:
+    valeur = int("abc")
+except ValueError:
+    print("Conversion impossible")     # correct
+# except:                       # à éviter : masque les bugs (TypeError, NameError...)
+```
+
+Les exceptions fréquentes à connaître :
+
+| Exception | Cause typique |
+|---|---|
+| `ValueError` | valeur incorrecte (`int("abc")`) |
+| `TypeError` | type inadapté (`"2" + 3`) |
+| `FileNotFoundError` | fichier absent (`open("data/x.csv")`) |
+| `KeyError` | clé absente d'un dict (`d["absent"]`) |
+| `IndexError` | index hors liste (`[1][5]`) |
+| `ZeroDivisionError` | division par zéro |
+
+## Lever ses propres exceptions {#lever-ses-propres-exceptions}
+
+`raise` permet de signaler une valeur invalide dès l'entrée d'une fonction :
+
+```python
+def racine(n):
+    if n < 0:
+        raise ValueError("n doit être positif ou nul")
+    return n ** 0.5
+
+racine(-4)   # lève ValueError : n doit être positif ou nul
+```
+
+On attrape ensuite cette exception à l'appel si besoin :
+
+```python
+try:
+    print(racine(-4))
+except ValueError as e:
+    print("Erreur :", e)
+```
+
+## Exercices (à faire seul) {#exercices-a-faire-seul-6}
+
+1. Écris un programme qui demande deux nombres à l'utilisateur et affiche leur division, en gérant `ValueError` (saisie non numérique) et `ZeroDivisionError` (division par zéro) avec des messages distincts.
+2. Écris `moyenne(notes)` qui lève `ValueError` si la liste est vide, puis teste-la avec une liste vide attrapée par `try / except`.
+3. Reprends l'exercice de lecture de CSV du module 03 : entoure la lecture d'un `try / except FileNotFoundError` qui propose de créer le fichier.
+
+## Pour aller plus loin {#pour-aller-plus-loin-6}
+
+- [Tutoriel officiel — gestion des exceptions](https://docs.python.org/fr/3/tutorial/errors.html#handling-exceptions)
+- [Hiérarchie des exceptions intégrées](https://docs.python.org/fr/3/library/exceptions.html#exception-hierarchy)
 
 Module suivant : [02 — Gestion des packages](#02-gestion-des-packages-et-des-environnements).
 
@@ -821,7 +1002,7 @@ Module suivant : [02 — Gestion des packages](#02-gestion-des-packages-et-des-e
 
 # 02 — Gestion des packages et des environnements {#02-gestion-des-packages-et-des-environnements}
 
-## Objectifs {#objectifs-5}
+## Objectifs {#objectifs-7}
 
 - Comprendre le rôle de **pip**, **venv**, **conda** et **uv**.
 - Savoir créer un environnement virtuel isolé par projet.
@@ -882,7 +1063,7 @@ conda deactivate
 - Toujours versionner un `requirements.txt` (ou `pyproject.toml` avec uv) avec ton code.
 - Ne jamais committer le dossier `.venv/` (voir `.gitignore` à la racine).
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-5}
+## Exercices (à faire seul) {#exercices-a-faire-seul-7}
 
 1. Crée un nouveau venv dans un dossier de test, active-le, installe `requests`, vérifie avec `pip show requests`, puis gèle dans un `requirements.txt`.
 2. Recrée le même environnement sur un autre dossier uniquement à partir du `requirements.txt`.
@@ -897,7 +1078,7 @@ Module suivant : [03 — Lecture de fichiers](#03-lecture-et-ecriture-de-fichier
 
 # 03 — Lecture et écriture de fichiers (formats de données) {#03-lecture-et-ecriture-de-fichiers-formats-de-donnees}
 
-## Objectifs {#objectifs-6}
+## Objectifs {#objectifs-8}
 
 - Naviguer dans les chemins de fichiers avec `pathlib` (compatible Linux/Windows).
 - Lire et écrire les formats de la roadmap : **CSV**, **JSON**, **Excel**, **Parquet**.
@@ -987,7 +1168,7 @@ df.to_parquet("data/export.parquet", index=False)
 | Excel | — | `pd.read_excel` | fichiers bureautique |
 | Parquet | — | `pd.read_parquet` | gros volumes, data lakes |
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-6}
+## Exercices (à faire seul) {#exercices-a-faire-seul-8}
 
 1. Crée un dossier `data/` et un fichier `data/produits.csv` à la main (5 lignes : produit, prix, quantité), puis lis-le avec `csv.DictReader` et affiche le prix total de chaque ligne.
 2. Écris un programme qui convertit ce CSV en JSON (liste de dictionnaires) avec `json.dump`.
@@ -1102,14 +1283,14 @@ vecteur = np.array([100, 200, 300])
 matrice + vecteur     # ajoute le vecteur à chaque ligne
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-7}
+## Exercices (à faire seul) {#exercices-a-faire-seul-9}
 
 1. Crée un tableau de 0 à 99 (`np.arange`) ; calcule la somme, la moyenne et l'écart-type.
 2. Crée une matrice 3×3 de nombres aléatoires entiers entre 0 et 9 (`np.random.default_rng(0).integers(...)`) ; affiche la somme de chaque ligne et de chaque colonne.
 3. Convertis une liste de températures en Celsius en Fahrenheit avec une seule opération vectorisée : `f = c * 9/5 + 32`.
 4. Crée un vecteur de 1000 valeurs entre 0 et 1, compte combien sont supérieures à 0.5 (`np.sum(v > 0.5)`).
 
-## Pour aller plus loin {#pour-aller-plus-loin-5}
+## Pour aller plus loin {#pour-aller-plus-loin-7}
 
 - [NumPy : quickstart officiel](https://numpy.org/doc/stable/user/quickstart.html)
 
@@ -1172,14 +1353,14 @@ m[[0, 2]]           # lignes 0 et 2 -> [[1,2],[5,6]]
 m[[0, 2], [1, 0]]   # éléments (0,1) et (2,0) -> [2, 5]
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-8}
+## Exercices (à faire seul) {#exercices-a-faire-seul-10}
 
 1. Crée une matrice 4×4 d'entiers de 1 à 16 (`np.arange(1, 17).reshape(4, 4)`) ; extrais la diagonale, la dernière colonne, et la sous-matrice centrale 2×2.
 2. Dans un vecteur de 100 nombres aléatoires entre 0 et 1, remplace par -1 toutes les valeurs < 0.1, puis compte combien de -1 il y a.
 3. Trie un vecteur avec `np.sort`, et trouve les indices des 3 plus grandes valeurs (`np.argsort`).
 4. À partir d'une matrice 5×3, sélectionne uniquement les lignes dont la moyenne dépasse la moyenne globale de la matrice.
 
-## Pour aller plus loin {#pour-aller-plus-loin-6}
+## Pour aller plus loin {#pour-aller-plus-loin-8}
 
 - [NumPy : indexing](https://numpy.org/doc/stable/user/basics.indexing.html)
 
@@ -1227,19 +1408,20 @@ rng.integers(0, 10, size=5)         # 5 entiers entre 0 et 9
 rng.random(5)                       # 5 flottants dans [0, 1)
 rng.normal(0, 1, size=1000)        # 1000 valeurs d'une loi normale centrée réduite
 rng.choice(["a", "b", "c"], size=10)  # tirages avec remise
-rng.shuffle(...)                    # mélange en place (sur un tableau)
+arr = np.arange(10)
+rng.shuffle(arr)                    # mélange en place (sur un tableau)
 ```
 
 Lois utiles en analyse : `normal`, `uniform`, `binomial`, `poisson`.
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-9}
+## Exercices (à faire seul) {#exercices-a-faire-seul-11}
 
 1. Génère (avec graine 0) 10 000 valeurs d'une loi normale de moyenne 50 et d'écart-type 10 ; vérifie avec `.mean()` et `.std()` que tu retombes bien dessus (approximativement).
 2. Crée deux matrices 3×3 aléatoires, calcule leur produit matriciel, et vérifie que `(A @ B).T == B.T @ A.T`.
 3. Simule 1000 lancers de dé (`rng.integers(1, 7, size=1000)`) et compte la fréquence de chaque face.
 4. Crée un vecteur aléatoire de taille 100, normalise-le pour que sa norme euclidienne fasse 1.
 
-## Pour aller plus loin {#pour-aller-plus-loin-7}
+## Pour aller plus loin {#pour-aller-plus-loin-9}
 
 - [numpy.linalg](https://numpy.org/doc/stable/reference/routines.linalg.html)
 - [numpy.random Generator](https://numpy.org/doc/stable/reference/random/generator.html)
@@ -1339,13 +1521,13 @@ df.loc[0]            # ligne d'index 0 (toutes colonnes)
 df.iloc[0]           # première ligne (position)
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-10}
+## Exercices (à faire seul) {#exercices-a-faire-seul-12}
 
 1. Crée un DataFrame de 5 élèves avec colonnes `nom`, `note_maths`, `note_francais` ; affiche `describe()`.
 2. Crée une Series de températures journalières indexées par des dates (strings "2024-01-01"...) ; affiche la température max et le jour correspondant (`idxmax()`).
 3. À partir du DataFrame élèves, crée une nouvelle colonne `moyenne` = moyenne des deux notes.
 
-## Pour aller plus loin {#pour-aller-plus-loin-8}
+## Pour aller plus loin {#pour-aller-plus-loin-10}
 
 - [Pandas : 10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html)
 - [DataFrame vs Series](https://pandas.pydata.org/docs/user_guide/dsintro.html)
@@ -1375,7 +1557,7 @@ Options utiles de `read_csv` : `header=0`, `names=[...]`, `skiprows=n`, `encodin
 ## Lire depuis une URL {#lire-depuis-une-url}
 
 ```python
-df = pd.read_csv("https://raw.githubusercontent.com/.../fichier.csv")
+df = pd.read_csv("https://raw.githubusercontent.com/user/depot/main/data/fichier.csv")  # URL factice : remplace par la tien
 ```
 
 ## Lire depuis une base SQL {#lire-depuis-une-base-sql}
@@ -1399,13 +1581,13 @@ df.to_parquet("data/sortie.parquet", index=False)  # nécessite pyarrow
 df.to_sql("table_resultat", con, if_exists="replace", index=False)
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-11}
+## Exercices (à faire seul) {#exercices-a-faire-seul-13}
 
 1. Crée un CSV à la main (ou exporte un tableur) avec 10 lignes et 4 colonnes, lis-le avec `pd.read_csv`, affiche `info()` et `describe()`.
 2. Re-lis le même fichier en forçant la colonne date avec `parse_dates` et vérifie le `dtype`.
 3. Écris le DataFrame filtré (lignes où une colonne numérique > seuil) dans un nouveau CSV **et** un Parquet ; compare les tailles de fichiers.
 
-## Pour aller plus loin {#pour-aller-plus-loin-9}
+## Pour aller plus loin {#pour-aller-plus-loin-11}
 
 - [Pandas : IO tools (lecture/écriture)](https://pandas.pydata.org/docs/user_guide/io.html)
 
@@ -1475,14 +1657,14 @@ df.sort_values(["ville", "salaire"], ascending=[True, False])  # par ville puis 
 df.sort_index()
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-12}
+## Exercices (à faire seul) {#exercices-a-faire-seul-14}
 
 1. Sur un DataFrame de ventes (date, produit, quantité, prix), sélectionne les ventes de janvier 2024 pour le produit "X".
 2. Compte combien de lignes ont au moins une valeur manquante (`df.isna().any(axis=1).sum()`).
 3. Remplace les salaires inférieurs à 2000 par la médiane des salaires (`df["salaire"].median()`).
 4. Trie par catégorie puis par montant décroissant, et garde les 10 premières lignes (`head(10)`).
 
-## Pour aller plus loin {#pour-aller-plus-loin-10}
+## Pour aller plus loin {#pour-aller-plus-loin-12}
 
 - [Pandas : indexing and selecting data](https://pandas.pydata.org/docs/user_guide/indexing.html)
 
@@ -1538,14 +1720,14 @@ pd.crosstab(df["ville"], df["produit"], values=df["prix"], aggfunc="sum")  # ave
 df["ecart_a_la_moyenne_ville"] = df["prix"] - df.groupby("ville")["prix"].transform("mean")
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-13}
+## Exercices (à faire seul) {#exercices-a-faire-seul-15}
 
 1. Sur un DataFrame de ventes (mois, vendeur, montant) : calcule le chiffre d'affaires total par vendeur, puis le vendeur avec le plus gros CA.
 2. Groupe par catégorie et affiche pour chaque groupe : nombre d'articles, prix min, prix max, prix moyen.
 3. Avec `crosstab`, fais un tableau ville × produit avec la somme des quantités, et ajoute les marges (`margins=True`).
 4. Calcule, par ville, la part de chaque produit dans le CA total de la ville (indice : `groupby` + `transform("sum")` puis division).
 
-## Pour aller plus loin {#pour-aller-plus-loin-11}
+## Pour aller plus loin {#pour-aller-plus-loin-13}
 
 - [Pandas : group by (split-apply-combine)](https://pandas.pydata.org/docs/user_guide/groupby.html)
 
@@ -1610,14 +1792,14 @@ pd.concat([df_a, df_b], axis=1)
 df_a.join(df_b, on="id_client", lsuffix="_a", rsuffix="_b")
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-14}
+## Exercices (à faire seul) {#exercices-a-faire-seul-16}
 
 1. Crée deux DataFrames : produits (id, nom, categorie) et ventes (id_produit, quantite, date). Fais une jointure pour obtenir les ventes avec le nom du produit.
 2. Identifie les produits jamais vendus (`how="left"` + `isna()` sur la colonne de ventes, ou `indicator=True`).
 3. Fusionne 3 CSV mensuels avec `concat`, ajoute une colonne `mois` avant chaque concat, puis fais un groupby par mois.
 4. Deux DataFrames avec des clés nommées différemment : jointure avec `left_on`/`right_on`.
 
-## Pour aller plus loin {#pour-aller-plus-loin-12}
+## Pour aller plus loin {#pour-aller-plus-loin-14}
 
 - [Pandas : merge, join, concatenate](https://pandas.pydata.org/docs/user_guide/merging.html)
 
@@ -1684,13 +1866,13 @@ pd.crosstab(ventes["date"], ventes["produit"], values=ventes["ca"], aggfunc="sum
 | Agréger avec effectifs par combinaison de catégories | `crosstab` |
 | Colonnes à plusieurs niveaux ↔ index hiérarchique | `stack` / `unstack` |
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-15}
+## Exercices (à faire seul) {#exercices-a-faire-seul-17}
 
 1. À partir d'un DataFrame large (client, jan, fev, mar, avr), produis un DataFrame long avec `melt`, puis un `pivot_table` qui revient au format de départ.
 2. Construis un tableau croisé mois × catégorie avec le CA moyen, rempli de 0 quand il n'y a pas de vente.
 3. Prends un DataFrame avec colonnes MultiIndex et aplatis-le avec `stack`.
 
-## Pour aller plus loin {#pour-aller-plus-loin-13}
+## Pour aller plus loin {#pour-aller-plus-loin-15}
 
 - [Pandas : reshaping and pivot tables](https://pandas.pydata.org/docs/user_guide/reshaping.html)
 
@@ -1791,13 +1973,13 @@ df["temperature"].interpolate(method="time")            # pondérée par le temp
 | Série temporelle | `ffill`/`bfill` ou `interpolate` |
 | Le manquant a un sens métier (« aucun achat » = 0) | remplacer par une valeur explicite |
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-16}
+## Exercices (à faire seul) {#exercices-a-faire-seul-18}
 
 1. Crée un DataFrame avec 20 % de valeurs manquantes aléatoires ; affiche le % de manquants par colonne, supprime les colonnes à plus de 50 %, impute le reste par la médiane.
 2. Sur une série temporelle de températures avec des trous, compare `ffill`, `bfill` et `interpolate`.
 3. Impute une colonne catégorielle par son mode.
 
-## Pour aller plus loin {#pour-aller-plus-loin-14}
+## Pour aller plus loin {#pour-aller-plus-loin-16}
 
 - [Pandas : missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html)
 
@@ -1859,13 +2041,13 @@ df.loc[df["colonne"] < borne_inf, "colonne"] = borne_inf
 
 Ne supprime jamais un outlier sans l'avoir compris : c'est peut-être une vraie valeur importante.
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-17}
+## Exercices (à faire seul) {#exercices-a-faire-seul-19}
 
 1. Génère 1000 salaires normaux (moyenne 3000, écart-type 500) + 5 valeurs aberrantes (ex. 50000) ; détecte-les avec IQR et avec z-score ; compare.
 2. Sur un DataFrame de ventes, écrête les quantités négatives et les prix > Q3 + 3*IQR.
 3. Compte les outliers par catégorie (`groupby` sur une colonne catégorielle, applique le masque IQR par groupe).
 
-## Pour aller plus loin {#pour-aller-plus-loin-15}
+## Pour aller plus loin {#pour-aller-plus-loin-17}
 
 - [Pandas : quantiles](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.quantile.html)
 
@@ -1933,13 +2115,13 @@ df["duree"].dt.days
 df["date_fin"] = df["date_debut"] + pd.Timedelta(days=7)
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-18}
+## Exercices (à faire seul) {#exercices-a-faire-seul-20}
 
 1. Un CSV avec une colonne `date` au format "13/02/2024" et une colonne `prix` au format "1 234,56 €" : convertis-les proprement (`str.replace` + `to_datetime`/`to_numeric`).
 2. Extraie année, mois et jour de la semaine d'une colonne date, puis groupe les ventes par jour de la semaine.
 3. Calcule l'ancienneté en jours entre une colonne `date_inscription` et aujourd'hui (`pd.Timestamp.now()`).
 
-## Pour aller plus loin {#pour-aller-plus-loin-16}
+## Pour aller plus loin {#pour-aller-plus-loin-18}
 
 - [Pandas : timeseries / dates](https://pandas.pydata.org/docs/user_guide/timeseries.html)
 - [Formats de date (strftime)](https://docs.python.org/fr/3/library/datetime.html#strftime-and-strptime-format-codes)
@@ -2001,13 +2183,13 @@ mapping = {"fr": "France", "FR": "France", "fra": "France", "usa": "États-Unis"
 df["pays"] = df["code_pays"].str.lower().map(mapping)
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-19}
+## Exercices (à faire seul) {#exercices-a-faire-seul-21}
 
 1. Colonne `nom` sale : espaces en trop, casse aléatoire, parfois "NOM Prénom" inversé → nettoie (strip, title) et sépare en deux colonnes avec `str.split` + `str.extract`.
 2. Colonne `prix` du type "1 234,56 €" → enlève le symbole et les espaces, remplace la virgule par un point, convertis en float.
 3. Colonne `code` du type "A-12-B" → extrais la partie numérique avec une regex.
 
-## Pour aller plus loin {#pour-aller-plus-loin-17}
+## Pour aller plus loin {#pour-aller-plus-loin-19}
 
 - [Pandas : working with text data](https://pandas.pydata.org/docs/user_guide/text.html)
 - [regex101.com](https://regex101.com/) pour tester tes expressions régulières
@@ -2060,13 +2242,13 @@ Options : `drop_first=True` (évite la colinéarité), `dummy_na=True` (ajoute u
 df["ville_code"] = df["ville"].cat.codes     # chaque catégorie -> entier (ordre alphabétique ou défini)
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-20}
+## Exercices (à faire seul) {#exercices-a-faire-seul-22}
 
 1. Colonne `couleur` avec valeurs "Rouge", "rouge ", "ROUGE", "Bleu" → normalise puis convertis en `category`.
 2. Colonne `taille` avec S/M/L/XL mélangés à des "s", " m " → nettoie, définis un ordre, vérifie que "L" > "M".
 3. Fais un one-hot encoding d'une colonne `departement` avec `get_dummies`, puis reconstitue la colonne d'origine à partir des dummies (somme des lignes = 1).
 
-## Pour aller plus loin {#pour-aller-plus-loin-18}
+## Pour aller plus loin {#pour-aller-plus-loin-20}
 
 - [Pandas : categorical data](https://pandas.pydata.org/docs/user_guide/categorical.html)
 
@@ -2112,7 +2294,7 @@ import numpy as np
 
 s = pd.Series([12, 15, 9, 18, 15, 40])   # le 40 est un outlier
 
-s.mean()     # 18.33  (moyenne, sensible aux outliers)
+s.mean()     # 18.17  (moyenne, sensible aux outliers)
 s.median()   # 15.0   (médiane, robuste)
 s.mode()     # 15     (valeur la plus fréquente)
 ```
@@ -2151,13 +2333,13 @@ Interprétation de la corrélation : proche de 1 = lien fort positif, -1 = fort 
 df.corr(numeric_only=True)     # ignore les colonnes non numériques
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-21}
+## Exercices (à faire seul) {#exercices-a-faire-seul-23}
 
 1. Sur un DataFrame de 100 lignes (taille, poids, âge générés aléatoirement), calcule moyenne/médiane/écart-type de chaque colonne ; compare moyenne vs médiane quand tu ajoutes un outlier.
 2. Calcule la corrélation entre deux colonnes fortement liées (ex. `x` et `x*2 + bruit`) et entre deux colonnes indépendantes ; interprète.
 3. Trouve la colonne la plus corrélée avec une colonne cible (ex. `prix`) dans un dataset.
 
-## Pour aller plus loin {#pour-aller-plus-loin-19}
+## Pour aller plus loin {#pour-aller-plus-loin-21}
 
 - [Pandas : describe](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html)
 - [Pandas : correlation](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.corr.html)
@@ -2207,13 +2389,13 @@ df["ville"].value_counts().plot.bar()
 df.groupby("ville")["salaire"].mean().plot.bar()
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-22}
+## Exercices (à faire seul) {#exercices-a-faire-seul-24}
 
 1. Génère 1000 valeurs d'une loi normale (moyenne 100, écart-type 15) et trace l'histogramme ; superpose la courbe théorique avec `scipy.stats.norm.pdf` (module 14) ou simplement compare moyenne/écart-type empiriques.
 2. Trace le boxplot d'une colonne par catégorie et identifie dans quelle catégorie la médiane est la plus haute.
 3. Compare l'histogramme d'une distribution normale et d'une distribution uniforme (`np.random.default_rng(0).uniform(...)`).
 
-## Pour aller plus loin {#pour-aller-plus-loin-20}
+## Pour aller plus loin {#pour-aller-plus-loin-22}
 
 - [Pandas : plotting](https://pandas.pydata.org/docs/user_guide/visualization.html)
 - Le module suivant ([08 — Visualisation](#08-visualisation-de-donnees)) détaille Matplotlib, Seaborn et Plotly.
@@ -2274,14 +2456,14 @@ import seaborn as sns
 sns.pairplot(df[["taille", "poids", "age", "sexe"]], hue="sexe")
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-23}
+## Exercices (à faire seul) {#exercices-a-faire-seul-25}
 
 1. Sur un dataset avec plusieurs colonnes numériques, trouve la paire de variables la plus corrélée (|corr| max) et trace leur scatterplot.
 2. Trace la heatmap de corrélation et identifie les corrélations fortes (> 0.7 ou < -0.7).
 3. Compare le salaire moyen par catégorie avec un barplot et un boxplot ; quelle visualisation te parle le plus ?
 4. Fais un `crosstab` normalisé entre deux colonnes catégorielles et interprète.
 
-## Pour aller plus loin {#pour-aller-plus-loin-21}
+## Pour aller plus loin {#pour-aller-plus-loin-23}
 
 - [Seaborn : relational plots](https://seaborn.pydata.org/tutorial/relational.html)
 
@@ -2415,13 +2597,13 @@ df.plot(x="date", y="ca", kind="line")       # df.plot(kind=...) : line, bar, ba
 df.plot.scatter(x="taille", y="poids", c="age", colormap="viridis")
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-24}
+## Exercices (à faire seul) {#exercices-a-faire-seul-26}
 
 1. Trace la courbe de `sin(x)` pour x de 0 à 2π (utilise `numpy.linspace` et `numpy.sin`), avec titre et labels.
 2. Crée une figure 1×3 : courbe, barres, histogramme sur des données aléatoires (graine fixée).
 3. Personnalise un scatterplot : couleur selon une catégorie, taille des points selon une valeur, légende, et sauvegarde en PNG à 200 dpi.
 
-## Pour aller plus loin {#pour-aller-plus-loin-22}
+## Pour aller plus loin {#pour-aller-plus-loin-24}
 
 - [Matplotlib : tutoriel officiel](https://matplotlib.org/stable/tutorials/index.html)
 - [Galerie d'exemples](https://matplotlib.org/stable/gallery/index.html)
@@ -2504,14 +2686,14 @@ g = sns.scatterplot(data=tips, x="total_bill", y="tip")
 g.figure.savefig("data/tip_vs_bill.png", dpi=150, bbox_inches="tight")
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-25}
+## Exercices (à faire seul) {#exercices-a-faire-seul-27}
 
 1. Sur `tips` : distribution du `total_bill` par `day` (boxplot + violin côte à côte via `catplot`), sauvegarde en PNG.
 2. Heatmap de corrélation des variables numériques de `iris`, annotée.
 3. `regplot` de `tip` vs `total_bill`, coloré par `smoker` ; que remarques-tu ?
 4. `pairplot` de `iris` ; quelles paires de variables semblent corrélées ?
 
-## Pour aller plus loin {#pour-aller-plus-loin-23}
+## Pour aller plus loin {#pour-aller-plus-loin-25}
 
 - [Seaborn : tutoriel officiel](https://seaborn.pydata.org/tutorial.html)
 - [Galerie Seaborn](https://seaborn.pydata.org/examples/index.html)
@@ -2578,13 +2760,13 @@ fig.write_html("data/rapport.html")       # HTML autonome
 fig.write_image("data/fig.png")           # image statique (nécessite kaleido : pip install kaleido)
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-26}
+## Exercices (à faire seul) {#exercices-a-faire-seul-28}
 
 1. Scatter interactif sur `px.data.gapminder()` : PIB par habitant vs espérance de vie, couleur par continent, taille par population, année en animation (`animation_frame="year"`).
 2. Boxplot interactif d'une colonne par catégorie sur ton propre DataFrame ; sauvegarde en HTML.
 3. Heatmap de corrélation interactive avec `px.imshow`.
 
-## Pour aller plus loin {#pour-aller-plus-loin-24}
+## Pour aller plus loin {#pour-aller-plus-loin-26}
 
 - [Plotly Express](https://plotly.com/python/plotly-express/)
 - [Plotly : graphiques fondamentaux](https://plotly.com/python/)
@@ -2608,13 +2790,14 @@ pip install requests beautifulsoup4
 # scrapy (optionnel, projets de scraping avancés) : pip install scrapy
 ```
 
-⚠️ Bonnes pratiques : respecte le `robots.txt` du site, les conditions d'utilisation, espace tes requêtes (`time.sleep(1)` entre deux appels), et n'extraie jamais de données personnelles.
+⚠️ Bonnes pratiques : respecte le `robots.txt` du site, les conditions d'utilisation, espace tes requêtes (`time.sleep(1)` entre deux appels), et n'extrais jamais de données personnelles.
 
 ## Leçons {#lecons-6}
 
 1. [Appeler des API avec `requests`](#web-1-appeler-des-api-avec-requests)
 2. [Scraper du HTML avec `BeautifulSoup`](#web-2-scraper-du-html-avec-beautifulsoup)
 3. [Scrapy en aperçu](#web-3-scrapy-apercu)
+4. [Clés API, variables d'environnement et `.env`](#web-4-cles-api-variables-d-environnement-et-env)
 
 Module suivant : [10 — SQL](#10-sql-avec-python).
 
@@ -2703,14 +2886,14 @@ df["time"] = pd.to_datetime(df["time"])
 print(df.head())
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-27}
+## Exercices (à faire seul) {#exercices-a-faire-seul-29}
 
 1. Récupère la météo actuelle de 3 villes avec Open-Meteo et affiche température + vent.
 2. Interroge REST Countries pour obtenir capitale, population et superficie de la France ; mets-les dans un DataFrame.
-3. Récupère les 10 premiers posts de JSONPlaceholder, eksttrais `userId` et `title`, compte les posts par utilisateur.
+3. Récupère les 10 premiers posts de JSONPlaceholder, extrais `userId` et `title`, compte les posts par utilisateur.
 4. Ajoute un `time.sleep(1)` entre les appels d'une boucle de 5 requêtes (bonne pratique).
 
-## Pour aller plus loin {#pour-aller-plus-loin-25}
+## Pour aller plus loin {#pour-aller-plus-loin-27}
 
 - [Documentation requests](https://requests.readthedocs.io/)
 - [Open-Meteo : documentation API](https://open-meteo.com/en/docs)
@@ -2794,14 +2977,14 @@ while page <= 3:
     page += 1
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-28}
+## Exercices (à faire seul) {#exercices-a-faire-seul-30}
 
 1. Scrape la page d'accueil de books.toscrape.com : récupère titre, prix et note des 20 livres, mets-les dans un DataFrame.
 2. Convertis les notes ("One" à "Five") en entiers (mapping) et calcule le prix moyen par note.
 3. Scrape 3 pages (pagination) et sauvegarde le résultat en CSV.
 4. Récupère la liste des pays depuis `https://restcountries.com/v3.1/all?fields=name,capital,population` (API JSON) — puis fais la même chose en scrapant une page HTML simple de ton choix.
 
-## Pour aller plus loin {#pour-aller-plus-loin-26}
+## Pour aller plus loin {#pour-aller-plus-loin-28}
 
 - [Documentation BeautifulSoup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/)
 - Inspecte le HTML d'une page : clic droit → « Inspecter » dans ton navigateur (outil développeur, onglet Éléments).
@@ -2863,14 +3046,94 @@ scrapy shell "https://books.toscrape.com/"
 >>> response.css("article.product_pod h3 a::attr(title)").getall()[:3]
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-29}
+## Exercices (à faire seul) {#exercices-a-faire-seul-31}
 
 1. Installe scrapy, crée un projet, et réécris le scraping de books.toscrape.com en spider avec pagination sur 3 pages ; exporte en CSV.
 2. Utilise `scrapy shell` pour trouver le sélecteur CSS qui isole les prix.
 
-## Pour aller plus loin {#pour-aller-plus-loin-27}
+## Pour aller plus loin {#pour-aller-plus-loin-29}
 
 - [Documentation Scrapy](https://docs.scrapy.org/)
+
+Module suivant : [10 — SQL](#10-sql-avec-python).
+
+
+---
+
+<!-- source : 09-web/04-cles-api-secrets.md -->
+
+# Web 4 — Clés API, variables d'environnement et `.env` {#web-4-cles-api-variables-d-environnement-et-env}
+
+## Objectifs {#objectifs-9}
+
+- Comprendre pourquoi une clé API ne doit **jamais** être commitée.
+- Lire une clé depuis une variable d'environnement avec `os.environ`.
+- Charger un fichier `.env` local avec `python-dotenv`.
+
+## Le problème {#le-probleme}
+
+Une clé API dans le code source est une fuite garantie dès que le projet est publié ou commité sur GitHub. Une clé exposée est récupérée et utilisée abusivement en quelques minutes.
+
+```python
+# À NE JAMAIS FAIRE
+r = requests.get("https://api.exemple.com", headers={"Authorization": "Bearer ma_cle_super_secrete"})
+```
+
+## Solution 1 : variable d'environnement {#solution-1-variable-d-environnement}
+
+```bash
+# Linux / macOS (session en cours)
+export MA_CLE="ma_cle_super_secrete"
+
+# Windows PowerShell
+$env:MA_CLE = "ma_cle_super_secrete"
+```
+
+```python
+import os
+import requests
+
+cle = os.environ["MA_CLE"]          # KeyError si la variable est absente
+r = requests.get("https://api.exemple.com", headers={"Authorization": f"Bearer {cle}"})
+```
+
+## Solution 2 : fichier `.env` local (développement) {#solution-2-fichier-env-local-developpement}
+
+```bash
+pip install python-dotenv
+```
+
+Fichier `.env` **à la racine de ton projet** (jamais commité — le `.gitignore` du parcours l'exclut) :
+
+```dotenv
+MA_CLE=ma_cle_super_secrete
+```
+
+```python
+from dotenv import load_dotenv
+import os
+
+load_dotenv()                       # charge le .env du dossier courant
+cle = os.environ["MA_CLE"]
+```
+
+## Règles de sécurité {#regles-de-securite}
+
+- `.env` dans `.gitignore`, **jamais** de clé en dur dans le code.
+- Sur un serveur ou une plateforme (Streamlit Cloud, etc.), utilise les variables d'environnement de l'interface, pas un fichier `.env` commité.
+- Si une clé a fuité : révoque-la immédiatement sur le site du fournisseur et régénère-en une.
+
+## Exercices (à faire seul) {#exercices-a-faire-seul-32}
+
+1. Crée un script qui lit `MA_CLE` avec `os.environ` et affiche un message d'erreur clair si la variable est absente (au lieu d'un `KeyError` brut).
+2. Installe `python-dotenv`, crée un `.env` avec une fausse clé, charge-la avec `load_dotenv()` et vérifie que `git status` ne montre pas le `.env`.
+3. Modifie l'exemple Open-Meteo de la leçon 1 pour lire d'éventuels paramètres depuis l'environnement.
+
+## Pour aller plus loin {#pour-aller-plus-loin-30}
+
+- [python-dotenv — documentation](https://pypi.org/project/python-dotenv/)
+- [The Twelve-Factor App — Config (FR)](https://12factor.net/fr/config)
+- [GitHub — Protéger tes secrets](https://docs.github.com/fr/authentication/keeping-your-account-and-data-secure)
 
 Module suivant : [10 — SQL](#10-sql-avec-python).
 
@@ -2981,7 +3244,7 @@ SELECT * FROM ventes WHERE date >= '2024-01-01';
 SELECT strftime('%Y-%m', date) AS mois, SUM(montant) FROM ventes GROUP BY mois;  -- SQLite
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-30}
+## Exercices (à faire seul) {#exercices-a-faire-seul-33}
 
 Pratique sur [SQLite Online](https://sqliteonline.com/) ou avec le module suivant (`sqlite3`) :
 
@@ -2990,7 +3253,7 @@ Pratique sur [SQLite Online](https://sqliteonline.com/) ou avec le module suivan
 3. Calcule le prix moyen et le nombre de produits par catégorie (GROUP BY + HAVING pour ne garder que les catégories avec plus de 2 produits).
 4. Crée une table `ventes` et fais une jointure avec `produits` pour obtenir le nom du produit de chaque vente.
 
-## Pour aller plus loin {#pour-aller-plus-loin-28}
+## Pour aller plus loin {#pour-aller-plus-loin-31}
 
 - [SQLite : tutoriel SQL](https://www.sqlitetutorial.net/)
 - [W3Schools SQL](https://www.w3schools.com/sql/)
@@ -3064,13 +3327,13 @@ df = pd.read_sql("SELECT * FROM ventes", engine)
 
 SQLAlchemy sert aussi d'ORM (définir les tables comme des classes Python) pour les vraies applications.
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-31}
+## Exercices (à faire seul) {#exercices-a-faire-seul-34}
 
 1. Crée une base `bibliotheque.db` avec tables `livres` et `auteurs`, insère des données, fais une jointure pour lister les livres avec le nom de l'auteur.
 2. Charge un CSV avec pandas, écris-le dans une table sqlite avec `to_sql`, puis relis-le uniquement avec `pd.read_sql_query` et un `GROUP BY`.
 3. Refais l'exercice 2 avec SQLAlchemy (`create_engine` + `text`).
 
-## Pour aller plus loin {#pour-aller-plus-loin-29}
+## Pour aller plus loin {#pour-aller-plus-loin-32}
 
 - [sqlite3 — doc Python](https://docs.python.org/fr/3/library/sqlite3.html)
 - [SQLAlchemy](https://docs.sqlalchemy.org/)
@@ -3135,7 +3398,7 @@ duckdb.sql("""
 ```python
 con = duckdb.connect("data/analytics.duckdb")
 con.execute("CREATE TABLE ventes AS SELECT * FROM 'data/ventes.csv'")
-con.execute("INSERT INTO ventes VALUES (...)").df()
+con.execute("INSERT INTO ventes VALUES (1, 'A', 10, 99.5)")   # une ligne ; .df() seulement pour un SELECT
 con.close()
 ```
 
@@ -3147,13 +3410,13 @@ con.close()
 | Requête SQL complexe (joins, agrégations) | verbeux | naturel |
 | Écrire le résultat | `to_parquet` | `COPY ... TO 'sortie.parquet'` |
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-32}
+## Exercices (à faire seul) {#exercices-a-faire-seul-35}
 
 1. Sur un CSV de ventes que tu génères (1M de lignes avec numpy), calcule avec DuckDB le CA par mois et par catégorie ; compare le temps d'exécution avec pandas (`%time` en notebook ou `time.perf_counter()`).
 2. Jointure entre un CSV clients et un Parquet commandes directement en SQL DuckDB.
 3. Exporte le résultat d'une requête en Parquet avec `COPY (SELECT ...) TO 'data/rapport.parquet' (FORMAT PARQUET)`.
 
-## Pour aller plus loin {#pour-aller-plus-loin-30}
+## Pour aller plus loin {#pour-aller-plus-loin-33}
 
 - [DuckDB : documentation](https://duckdb.org/docs/)
 - [DuckDB + pandas](https://duckdb.org/docs/stable/clients/python/overview)
@@ -3167,7 +3430,7 @@ Module suivant : [11 — Polars](#11-polars-l-alternative-rapide-a-pandas).
 
 # 11 — Polars : l'alternative rapide à pandas {#11-polars-l-alternative-rapide-a-pandas}
 
-[Polars](https://pola-rs.github.io/polars-book/) est une bibliothèque DataFrame écrite en Rust, pensée pour la **performance** sur les gros volumes (lecture par morceaux, exécution parallèle, requêtes optimisées « lazy »).
+[Polars](https://docs.pola.rs/) est une bibliothèque DataFrame écrite en Rust, pensée pour la **performance** sur les gros volumes (lecture par morceaux, exécution parallèle, requêtes optimisées « lazy »).
 
 ```bash
 pip install polars
@@ -3240,15 +3503,15 @@ df_pd = df_pl.to_pandas()
 |---|---|
 | écosystème immense (viz, ML, tutos) | fichiers > quelques Go, besoins de vitesse |
 | API très connue | syntaxe « expressions » à apprendre |
-| manipulación fine ligne par ligne | traitements vectorisés parallèles |
+| manipulation fine ligne par ligne | traitements vectorisés parallèles |
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-33}
+## Exercices (à faire seul) {#exercices-a-faire-seul-36}
 
 1. Génère un CSV de 1M de lignes (numpy), lis-le avec `pl.scan_csv`, filtre et agrège en lazy, compare le temps avec `pd.read_csv` + filtre pandas.
 2. Refais l'analyse du module 05 (groupby + tri) en Polars et compare la lisibilité.
 3. Convertis un DataFrame pandas en Polars, fais un `group_by().agg()`, reconvertis en pandas.
 
-## Pour aller plus loin {#pour-aller-plus-loin-31}
+## Pour aller plus loin {#pour-aller-plus-loin-34}
 
 - [Polars : user guide](https://docs.pola.rs/)
 - [Polars vs pandas](https://docs.pola.rs/user-guide/migration/pandas/)
@@ -3290,7 +3553,7 @@ Module suivant : [13 — Big data et pipelines](#13-big-data-et-pipelines-de-don
 pip install streamlit
 ```
 
-## Premier app (`app.py`) {#premier-app-app-py}
+## Première application (`app.py`) {#premiere-application-app-py}
 
 ```python
 import streamlit as st
@@ -3346,13 +3609,13 @@ def charger_donnees(chemin):
 df = charger_donnees("data/ventes.csv")
 ```
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-34}
+## Exercices (à faire seul) {#exercices-a-faire-seul-37}
 
 1. Dashboard météo : récupère 14 jours de prévisions Open-Meteo pour une ville choisie dans un `selectbox`, affiche métriques (T° max/min moyenne) + graphique Plotly des températures.
 2. Dashboard sur ton propre CSV : filtres par catégorie/date, tableau filtré, 2 graphiques, métriques clés en haut.
 3. Ajoute un `file_uploader` pour charger n'importe quel CSV et afficher ses stats automatiquement.
 
-## Pour aller plus loin {#pour-aller-plus-loin-32}
+## Pour aller plus loin {#pour-aller-plus-loin-35}
 
 - [Documentation Streamlit](https://docs.streamlit.io/)
 - Déploiement gratuit : Streamlit Community Cloud (à connecter à ton compte GitHub).
@@ -3407,7 +3670,7 @@ if __name__ == "__main__":
 
 1. Reprends le dashboard Streamlit de la leçon précédente et réécris-le en Dash avec le même selectbox et le même graphique.
 
-## Pour aller plus loin {#pour-aller-plus-loin-33}
+## Pour aller plus loin {#pour-aller-plus-loin-36}
 
 - [Documentation Dash](https://dash.plotly.com/)
 
@@ -3423,7 +3686,7 @@ En entreprise, les dashboards sont souvent faits avec des outils dédiés, sans 
 | Outil | Éditeur | Particularité |
 |---|---|---|
 | **Power BI** | Microsoft | intégré à l'écosystème Microsoft 365, langage DAX pour les mesures |
-| **Tableau** | Salesforce | très visuel, glisser-déposer, calculs calculés puissants |
+| **Tableau** | Salesforce | très visuel, glisser-déposer, calculs puissants |
 | **Looker Studio** | Google | gratuit, connecté à Google Sheets/BigQuery |
 | **Metabase** | open source | dashboards SQL simples, auto-hébergeable |
 
@@ -3431,7 +3694,7 @@ En entreprise, les dashboards sont souvent faits avec des outils dédiés, sans 
 
 - Ces outils se connectent aux mêmes sources (CSV, SQL, entrepôts de données) que Python.
 - Python sert souvent **en amont** : nettoyer et préparer les données (pandas) avant de les charger dans Power BI/Tableau.
-- Le métier de **BI Analyst** combine SQL + outil BI + un peu de modélisation ; c'est la [roadmap BI Analyst](https://roadmap.sh/ai-data-scientist) voisine.
+- Le métier de **BI Analyst** combine SQL + outil BI + un peu de modélisation ; voir les roadmaps voisines [Data Analyst](https://roadmap.sh/data-analyst) et [AI & Data Scientist](https://roadmap.sh/ai-data-scientist).
 
 ## Exercice (à faire seul) {#exercice-a-faire-seul-1}
 
@@ -3511,7 +3774,7 @@ y = (x + x.T).mean(axis=0).compute()
 
 1. Génère 5 CSV de 200 000 lignes chacun, lis-les avec `dd.read_csv("data/part-*.csv")`, fais un groupby + agrégation, `compute()`, et compare le temps avec pandas.
 
-## Pour aller plus loin {#pour-aller-plus-loin-34}
+## Pour aller plus loin {#pour-aller-plus-loin-37}
 
 - [Documentation Dask](https://docs.dask.org/)
 
@@ -3555,7 +3818,7 @@ spark.stop()
 1. Installe pyspark (avec Java), crée une `SparkSession`, lis un Parquet que tu as généré, filtre + groupBy + `show()`.
 2. Compare le temps de lecture d'un gros CSV avec pandas, Polars et Spark.
 
-## Pour aller plus loin {#pour-aller-plus-loin-35}
+## Pour aller plus loin {#pour-aller-plus-loin-38}
 
 - [PySpark : getting started](https://spark.apache.org/docs/latest/api/python/getting_started/index.html)
 
@@ -3608,7 +3871,7 @@ Lancement local : `airflow standalone` puis UI sur `http://localhost:8080`.
 
 1. Écris un script `pipeline.py` (récupérer API → nettoyer → sauvegarder) et planifie-le avec cron (`crontab -e`, ex. `0 2 * * * /chemin/.venv/bin/python /chemin/pipeline.py`) sur Linux, ou avec le Planificateur de tâches sur Windows.
 
-## Pour aller plus loin {#pour-aller-plus-loin-36}
+## Pour aller plus loin {#pour-aller-plus-loin-39}
 
 - [Documentation Airflow](https://airflow.apache.org/docs/)
 
@@ -3628,12 +3891,13 @@ Ces sujets complètent la roadmap « Python for Data Analysis » et mènent vers
 1. [POO pour l'analyse de données](#avance-1-poo-pour-l-analyse-de-donnees) — classes, encapsulation : structurer un projet d'analyse réutilisable.
 2. [SciPy et scikit-learn](#avance-2-scipy-et-scikit-learn-apercu) — statistiques avancées et premier modèle de ML.
 3. [Analyse géospatiale](#avance-3-analyse-geospatiale-apercu) — GeoPandas, cartes de données.
+4. [Tester son code avec pytest](#avance-4-tester-son-code-avec-pytest) — asserts, paramétrage, tests de tes projets.
 
 ```bash
 pip install scipy scikit-learn geopandas
 ```
 
-Tu as terminé le parcours principal : direction les [projets solo](#projets-solo-a-realiser-sans-ia) !
+Tu as terminé le parcours principal : cap sur les [projets solo](#projets-solo-a-realiser-sans-ia) !
 
 
 ---
@@ -3687,12 +3951,12 @@ a.exporter("data/ventes_propre.csv")
 
 Pour un script ponctuel, des fonctions suffisent (module 01).
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-35}
+## Exercices (à faire seul) {#exercices-a-faire-seul-38}
 
 1. Crée une classe `Dataset` avec méthodes `charger`, `nb_lignes`, `colonnes`, `stats` (retourne `describe()`), `sauvegarder`.
 2. Crée `DatasetCSV(Dataset)` et `DatasetAPI(Dataset)` qui héritent de `Dataset` et implémentent `charger` différemment.
 
-## Pour aller plus loin {#pour-aller-plus-loin-37}
+## Pour aller plus loin {#pour-aller-plus-loin-40}
 
 - [Tutoriel officiel — classes](https://docs.python.org/fr/3/tutorial/classes.html)
 
@@ -3755,13 +4019,13 @@ print("Coefficients :", modele.coef_, "Intercept :", modele.intercept_)
 
 Autres modèles courants : `RandomForestRegressor`, `LogisticRegression` (classification), `KMeans` (clustering)... avec toujours la même API `fit`/`predict`.
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-36}
+## Exercices (à faire seul) {#exercices-a-faire-seul-39}
 
 1. Test t : deux groupes de notes (2 classes) — y a-t-il une différence significative de moyenne ? (`stats.ttest_ind`)
 2. Régression linéaire simple avec `stats.linregress` : prix d'un logement en fonction de la surface.
 3. Premier modèle sklearn : prédis le pourboire (`tip`) à partir du montant (`total_bill`) sur le dataset `tips` de seaborn ; affiche R².
 
-## Pour aller plus loin {#pour-aller-plus-loin-38}
+## Pour aller plus loin {#pour-aller-plus-loin-41}
 
 - [SciPy](https://docs.scipy.org/doc/scipy/tutorial/index.html)
 - [scikit-learn : getting started](https://scikit-learn.org/stable/getting_started.html)
@@ -3805,8 +4069,8 @@ jointure = gpd.sjoin(points, regions, predicate="within")
 
 ```python
 import plotly.express as px
-fig = px.scatter_mapbox(df, lat="lat", lon="lon", size="population", hover_name="ville",
-                        mapbox_style="open-street-map", zoom=4)
+fig = px.scatter_map(df, lat="lat", lon="lon", size="population", hover_name="ville",
+                     map_style="open-street-map", zoom=4)
 fig.show()
 ```
 
@@ -3814,12 +4078,98 @@ fig.show()
 
 1. Récupère le GeoJSON des pays (Natural Earth), charge avec GeoPandas, colore par continent, sauvegarde la carte en HTML avec Plotly choropleth.
 
-## Pour aller plus loin {#pour-aller-plus-loin-39}
+## Pour aller plus loin {#pour-aller-plus-loin-42}
 
 - [GeoPandas](https://geopandas.org/)
-- [Roadmap GIS / géospatial](https://roadmap.sh/datastructures-and-algorithms) (section géo) — ou la roadmap Data Engineer.
+- [Roadmap Data Engineer](https://roadmap.sh/data-engineer) pour aller vers les pipelines et l'infra géo.
 
 Parcours terminé : place aux [projets solo](#projets-solo-a-realiser-sans-ia) !
+
+
+---
+
+<!-- source : 14-sujets-avances/04-tests-pytest.md -->
+
+# Avancé 4 — Tester son code avec pytest {#avance-4-tester-son-code-avec-pytest}
+
+## Objectifs {#objectifs-10}
+
+- Écrire des tests simples avec `pytest` et l'instruction `assert`.
+- Structurer un fichier de tests et le lancer.
+- Paramétrer les tests pour couvrir plusieurs cas.
+
+## Pourquoi tester ? {#pourquoi-tester}
+
+Un script qui « marche » une fois peut casser au prochain changement. Un test automatise la vérification : tu modifies le code, tu relances les tests, tu sais immédiatement si tu as cassé quelque chose.
+
+## Premier test {#premier-test}
+
+Installe pytest :
+
+```bash
+pip install pytest
+```
+
+Code à tester (`stats.py`) :
+
+```python
+def moyenne(notes):
+    if not notes:
+        raise ValueError("liste vide")
+    return sum(notes) / len(notes)
+```
+
+Test (`test_stats.py`, du même dossier) :
+
+```python
+import pytest
+from stats import moyenne
+
+def test_moyenne_simple():
+    assert moyenne([12, 15, 9]) == 12
+
+def test_moyenne_liste_vide():
+    with pytest.raises(ValueError):
+        moyenne([])
+```
+
+Lancement :
+
+```bash
+pytest              # exécute tous les fichiers test_*.py du dossier
+pytest -v           # mode verbeux, un test par ligne
+```
+
+`assert` vérifie une condition : si elle est fausse, le test échoue. `pytest.raises` vérifie qu'une exception est bien levée.
+
+## Paramétrer les tests {#parametrer-les-tests}
+
+Pour tester plusieurs cas sans dupliquer le code :
+
+```python
+@pytest.mark.parametrize("notes,attendu", [
+    ([12, 15, 9], 12),
+    ([10, 10], 10),
+    ([0, 20], 10),
+])
+def test_moyenne_parametree(notes, attendu):
+    assert moyenne(notes) == attendu
+```
+
+## Tests et projets du parcours {#tests-et-projets-du-parcours}
+
+Applique pytest à un de tes [projets solo](#projets-solo-a-realiser-sans-ia) : extrais une fonction pure (entrée → sortie, sans `input()` ni fichier) et teste-la. C'est le meilleur moyen de vérifier que tes fonctions `moyenne`, `statistiques`, etc. sont correctes.
+
+## Exercices (à faire seul) {#exercices-a-faire-seul-40}
+
+1. Écris `est_pair(n)` (leçon 1) dans un fichier `nombres.py`, puis ses tests dans `test_nombres.py` avec un cas pair, un cas impair et un cas négatif.
+2. Paramètre les tests de `moyenne` avec au moins 4 listes de notes et leurs moyennes attendues.
+3. Ajoute pytest à `requirements.txt` et relance tes tests après chaque modification d'une fonction.
+
+## Pour aller plus loin {#pour-aller-plus-loin-43}
+
+- [pytest — prise en main](https://docs.pytest.org/en/stable/getting-started.html)
+- [pytest — documentation complète](https://docs.pytest.org/en/stable/)
 
 
 ---
@@ -3833,7 +4183,7 @@ Ces mini-projets sont conçus pour être faits **seul**, dans l'ordre, en t'appu
 ## Règles du jeu {#regles-du-jeu}
 
 1. Lis l'énoncé, écris ton code, teste, corrige. La documentation officielle est ton amie ([docs.python.org](https://docs.python.org/fr/3/), [pandas.pydata.org](https://pandas.pydata.org/docs/), etc.).
-2. Versionne chaque projet avec git (un commit par étape qui marche).
+2. Versionne chaque projet avec git (un commit par étape qui marche) — voir l'[initiation à Git](#initiation-a-git-versionner-son-code) si besoin.
 3. Quand tu bloques plus de 30 min sur un point, note la question précise — puis cherche dans la doc avant toute autre aide.
 
 ## Progression proposée {#progression-proposee}
@@ -3926,7 +4276,7 @@ Tu es délégué·e de classe. Le professeur te donne les notes de ta classe en 
 
 1. Lit le fichier et convertit chaque ligne en nombre (gère les lignes vides).
 2. Affiche : nombre d'élèves, note max, note min, moyenne, médiane.
-3. Compte combien d'élèves ont la moyenne (>= 10), et le pourcentage.
+3. Compte combien d'élèves ont obtenu la moyenne (>= 10), et le pourcentage.
 4. Affiche la **répartition par mention** (insuffisant < 10, passable 10-12, assez bien 12-14, bien 14-16, très bien >= 16) avec un histogramme matplotlib.
 5. Bonus : avec numpy, calcule l'écart-type et trace la distribution avec `np.histogram`.
 
@@ -4220,6 +4570,7 @@ Automatise la production d'un **rapport hebdomadaire** :
 - Version « pro » : remplacer cron par un DAG Airflow minimal (module 13).
 - Historique : un graphique de l'évolution des températures moyennes semaine après semaine.
 
+
 ---
 
 <!-- source : 15-reseaux-neurones/README.md -->
@@ -4242,13 +4593,14 @@ pip install numpy scikit-learn matplotlib
 
 Ces leçons préparent les exercices du bonus « ton premier réseau de neurones » de `checklist.md`.
 
+
 ---
 
 <!-- source : 15-reseaux-neurones/01-neurone-tenseurs.md -->
 
 # Neurones 1 — Neurone et tenseurs {#neurones-1-neurone-et-tenseurs}
 
-## Objectifs {#objectifs-7}
+## Objectifs {#objectifs-11}
 
 - Comprendre le rôle d'un neurone : poids, biais, fonction d'activation.
 - Manipuler des tenseurs NumPy pour traiter plusieurs exemples à la fois.
@@ -4323,16 +4675,17 @@ print(A.shape)                  # (4, 5)
 
 Leçon suivante : [Neurones 2 — Descente de gradient et backpropagation](#neurones-2-descente-de-gradient-et-backpropagation).
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-37}
+## Exercices (à faire seul) {#exercices-a-faire-seul-41}
 
 1. Crée une couche dense avec 8 exemples de 4 features et 3 neurones (ReLU) ; affiche la forme de `Z` et de `A`.
 2. Implémente la sigmoïde sur un vecteur `z` et compare ses valeurs à ReLU sur les mêmes entrées.
 3. Vérifie que `b` doit avoir `n_neurones` éléments : que se passe-t-il si tu donnes un biais de taille différente ?
 
-## Pour aller plus loin {#pour-aller-plus-loin-40}
+## Pour aller plus loin {#pour-aller-plus-loin-44}
 
 - [NumPy : quickstart officiel](https://numpy.org/doc/stable/user/quickstart.html)
 - [3Blue1Brown — Neural networks (vidéos)](https://www.3blue1brown.com/topics/neural-networks)
+
 
 ---
 
@@ -4340,7 +4693,7 @@ Leçon suivante : [Neurones 2 — Descente de gradient et backpropagation](#neur
 
 # Neurones 2 — Descente de gradient et backpropagation {#neurones-2-descente-de-gradient-et-backpropagation}
 
-## Objectifs {#objectifs-8}
+## Objectifs {#objectifs-12}
 
 - Définir une fonction de coût (cross-entropy) et comprendre qu'on la minimise.
 - Implémenter une descente de gradient.
@@ -4431,20 +4784,21 @@ print("Prédictions :", A2.argmax(axis=1))   # [0 1 1 0]
 print("Cibles      :", Y.argmax(axis=1))    # [0 1 1 0]
 ```
 
-Avec la graine 42, la loss descend de ~0.69 à moins de 0.01 et les 4 prédictions sont correctes.
+Avec la graine 42, la loss descend de 0.79 à moins de 0.01 et les 4 prédictions sont correctes.
 
 Leçon suivante : [Neurones 3 — MLPClassifier avec scikit-learn](#neurones-3-mlpclassifier-avec-scikit-learn).
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-38}
+## Exercices (à faire seul) {#exercices-a-faire-seul-42}
 
-1. Entraîne le réseau sur XOR avec la graine 42 ; vérifie que la loss passe de ~0.69 à moins de 0.01 et que les 4 prédictions sont correctes.
+1. Entraîne le réseau sur XOR avec la graine 42 ; vérifie que la loss passe de 0.79 à moins de 0.01 et que les 4 prédictions sont correctes.
 2. Varie le learning rate (`0.01`, `0.1`, `1.0`) : que observes-tu sur la vitesse de convergence ? Un `lr` trop grand peut-il bloquer l'apprentissage ?
 3. Trace la liste `losses` avec matplotlib et vérifie qu'elle diminue au fil des époques.
 
-## Pour aller plus loin {#pour-aller-plus-loin-41}
+## Pour aller plus loin {#pour-aller-plus-loin-45}
 
 - [3Blue1Brown — Neural networks (dont backpropagation)](https://www.3blue1brown.com/topics/neural-networks)
 - [Wikipedia — Backpropagation](https://en.wikipedia.org/wiki/Backpropagation)
+
 
 ---
 
@@ -4452,7 +4806,7 @@ Leçon suivante : [Neurones 3 — MLPClassifier avec scikit-learn](#neurones-3-m
 
 # Neurones 3 — MLPClassifier avec scikit-learn {#neurones-3-mlpclassifier-avec-scikit-learn}
 
-## Objectifs {#objectifs-9}
+## Objectifs {#objectifs-13}
 
 - Entraîner un `MLPClassifier` sur un dataset classique (iris, digits).
 - Évaluer un modèle avec un split train/test et l'accuracy.
@@ -4502,14 +4856,14 @@ plt.show()
 
 Une loss qui **diminue** signale un apprentissage qui progresse. Pour sauvegarder la figure au lieu de l'afficher : `plt.savefig("loss.png")`.
 
-## Exercices (à faire seul) {#exercices-a-faire-seul-39}
+## Exercices (à faire seul) {#exercices-a-faire-seul-43}
 
 1. Entraîne le MLP sur iris avec `hidden_layer_sizes=(8,)` ; affiche l'accuracy sur le test.
 2. Compare `(8,)`, `(16,)` et `(32,)` : l'accuracy change-t-elle ? Le temps d'entraînement aussi ?
 3. Trace `modele.loss_curve_` avec matplotlib et vérifie qu'elle diminue.
 4. Bonus : refais l'exercice 1 avec `load_digits()`.
 
-## Pour aller plus loin {#pour-aller-plus-loin-42}
+## Pour aller plus loin {#pour-aller-plus-loin-46}
 
 - [scikit-learn : MLPClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html)
 - [scikit-learn : réseau de neurones supervisé](https://scikit-learn.org/stable/modules/neural_networks_supervised.html)

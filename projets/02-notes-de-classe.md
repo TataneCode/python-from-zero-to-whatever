@@ -18,7 +18,7 @@ Tu es délégué·e de classe. Le professeur te donne les notes de ta classe en 
 
 1. Lit le fichier et convertit chaque ligne en nombre (gère les lignes vides).
 2. Affiche : nombre d'élèves, note max, note min, moyenne, médiane.
-3. Compte combien d'élèves ont la moyenne (>= 10), et le pourcentage.
+3. Compte combien d'élèves ont obtenu la moyenne (>= 10), et le pourcentage.
 4. Affiche la **répartition par mention** (insuffisant < 10, passable 10-12, assez bien 12-14, bien 14-16, très bien >= 16) avec un histogramme matplotlib.
 5. Bonus : avec numpy, calcule l'écart-type et trace la distribution avec `np.histogram`.
 

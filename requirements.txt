@@ -1,40 +1,46 @@
 # Parcours Python Data Analysis — bibliothèques du parcours
 # Installation : pip install -r requirements.txt (dans ton venv)
+# Versions pinnées : celles validées par les tests de snippets de la CI.
+# Pour mettre à jour : tester d'abord en branche, puis ajuster ici.
 
 # Fondamentaux data
-numpy
-pandas
+numpy==2.5.5
+pandas==3.1.2
 
 # Visualisation
-matplotlib
-seaborn
-plotly
-kaleido          # export d'images statiques Plotly (fig.write_image)
+matplotlib==3.11.2
+seaborn==0.13.2
+plotly==7.2.0
+kaleido==1.5.2          # export d'images statiques Plotly (fig.write_image)
 
 # Web
-requests
-beautifulsoup4
+requests==2.34.2
+beautifulsoup4==4.15.0
 
 # Fichiers
-openpyxl         # lecture/écriture Excel (.xlsx)
-pyarrow          # lecture/écriture Parquet
+openpyxl==3.1.5         # lecture/écriture Excel (.xlsx)
+pyarrow==26.0.1         # lecture/écriture Parquet
 
 # Notebooks
-jupyterlab
+jupyterlab==4.7.0
 
 # SQL et alternatives
-sqlalchemy
-duckdb
-polars
+sqlalchemy==2.1.10
+duckdb==2.0.1
+polars==2.2.0
 
 # Dashboard
-dash
-streamlit
+dash==4.5.2
+streamlit==1.69.0
 
 # Sujets avancés (module 14)
-scipy
-scikit-learn
-geopandas
+scipy==1.18.1
+scikit-learn==1.10.0
+geopandas==1.2.1
+
+# Tests (module 14) et gestion des secrets (module 09)
+pytest==9.2.0
+python-dotenv==1.2.4
 
 # Optionnel (module 09 avancé, 13 big data)
 # scrapy

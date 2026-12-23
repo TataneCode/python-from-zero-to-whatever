@@ -5,7 +5,7 @@ Ces mini-projets sont conçus pour être faits **seul**, dans l'ordre, en t'appu
 ## Règles du jeu
 
 1. Lis l'énoncé, écris ton code, teste, corrige. La documentation officielle est ton amie ([docs.python.org](https://docs.python.org/fr/3/), [pandas.pydata.org](https://pandas.pydata.org/docs/), etc.).
-2. Versionne chaque projet avec git (un commit par étape qui marche).
+2. Versionne chaque projet avec git (un commit par étape qui marche) — voir l'[initiation à Git](../00-setup/git.md) si besoin.
 3. Quand tu bloques plus de 30 min sur un point, note la question précise — puis cherche dans la doc avant toute autre aide.
 
 ## Progression proposée

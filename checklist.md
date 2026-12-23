@@ -7,6 +7,7 @@ Coche chaque case au fur et à mesure : `- [x]`. Les exercices sont ceux des le�
 - [ ] Installer Python 3, pip et venv : [Linux](00-setup/linux.md) ou [Windows](00-setup/windows.md)
 - [ ] Configurer VSCodium : [00-setup/vscodium.md](00-setup/vscodium.md)
 - [ ] Créer un venv et installer les bibliothèques : `pip install -r requirements.txt`
+- [ ] Initier Git et faire un premier commit : [00-setup/git.md](00-setup/git.md)
 
 ## 01 — Fondamentaux
 
@@ -41,6 +42,11 @@ Coche chaque case au fur et à mesure : `- [x]`. Les exercices sont ceux des le�
 - [ ] Demander une phrase, compter ses voyelles (compréhension + `in "aeiouy"`)
 - [ ] Transformer une liste de noms propres en une chaîne séparée par des virgules, première lettre en majuscule
 - [ ] Créer un dictionnaire `{phrase: nombre_de_mots}` par dict comprehension
+
+### [Leçon 6 — Gestion des erreurs avec `try / except`](01-fondamentaux/06-gestion-erreurs.md)
+- [ ] Diviser deux nombres saisis au clavier en gérant `ValueError` et `ZeroDivisionError` avec des messages distincts
+- [ ] Écrire `moyenne(notes)` qui lève `ValueError` si la liste est vide, et l'attraper avec `try / except`
+- [ ] Protéger la lecture d'un CSV avec `try / except FileNotFoundError`
 
 ## [02 — Gestion des packages et des environnements](02-gestion-packages/README.md)
 
@@ -190,6 +196,11 @@ Coche chaque case au fur et à mesure : `- [x]`. Les exercices sont ceux des le�
 - [ ] Installer scrapy, réécrire le scraping de books.toscrape.com en spider avec pagination sur 3 pages, export CSV
 - [ ] Utiliser `scrapy shell` pour trouver le sélecteur CSS des prix
 
+### [Web 4 — Clés API, variables d'environnement et `.env`](09-web/04-cles-api-secrets.md)
+- [ ] Lire `MA_CLE` avec `os.environ` et afficher un message clair si la variable est absente
+- [ ] Charger un `.env` avec `python-dotenv` et vérifier que `git status` l'ignore
+- [ ] Adapter un appel d'API pour lire ses paramètres depuis l'environnement
+
 ## 10 — SQL
 
 ### [SQL 1 — Fondamentaux](10-sql/01-sql-fondamentaux.md)
@@ -245,6 +256,11 @@ Coche chaque case au fur et à mesure : `- [x]`. Les exercices sont ceux des le�
 ### Aperçu (lecture)
 - [ ] Lire [Avancé 3 — Analyse géospatiale (aperçu)](14-sujets-avances/03-geo.md)
 
+### [Avancé 4 — Tester son code avec pytest](14-sujets-avances/04-tests-pytest.md)
+- [ ] Écrire `est_pair(n)` et ses tests pytest (pair, impair, négatif)
+- [ ] Paramétrer les tests de `moyenne` avec au moins 4 listes et leurs moyennes attendues
+- [ ] Ajouter pytest à `requirements.txt` et relancer les tests après chaque modification
+
 ## Projets solo (à faire sans IA, dans l'ordre)
 
 - [ ] [Projet 1 — Analyse de tes dépenses personnelles](projets/01-depenses-personnelles.md) ⭐
@@ -268,7 +284,7 @@ Objectif final du parcours : concevoir un exemple de réseau neuronal. Le [modul
 - [ ] Vérifie que `b` doit avoir `n_neurones` éléments : que se passe-t-il avec un biais de taille différente ?
 
 ### [Neurones 2 — Descente de gradient et backpropagation](15-reseaux-neurones/02-gradient-backprop.md)
-- [ ] Entraîne le réseau from scratch sur XOR (graine 42) : la loss passe de ~0.69 à moins de 0.01 et les 4 prédictions sont correctes
+- [ ] Entraîne le réseau from scratch sur XOR (graine 42) : la loss passe de 0.79 à moins de 0.01 et les 4 prédictions sont correctes
 - [ ] Varie le learning rate (`0.01`, `0.1`, `1.0`) et observe la vitesse de convergence
 - [ ] Trace la liste `losses` avec matplotlib et vérifie qu'elle diminue au fil des époques
 

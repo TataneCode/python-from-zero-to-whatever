@@ -8,7 +8,7 @@ import numpy as np
 
 s = pd.Series([12, 15, 9, 18, 15, 40])   # le 40 est un outlier
 
-s.mean()     # 18.33  (moyenne, sensible aux outliers)
+s.mean()     # 18.17  (moyenne, sensible aux outliers)
 s.median()   # 15.0   (médiane, robuste)
 s.mode()     # 15     (valeur la plus fréquente)
 ```

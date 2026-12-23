@@ -6,7 +6,7 @@
 pip install streamlit
 ```
 
-## Premier app (`app.py`)
+## Première application (`app.py`)
 
 ```python
 import streamlit as st

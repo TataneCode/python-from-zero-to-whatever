@@ -53,13 +53,13 @@ Vérification : la barre d'état en bas à gauche affiche `Python 3.x.x ('.venv'
 
 ```json
 {
-  "python.defaultInterpreterPath": ".venv/bin/python",
-  "python.terminal.activateEnvironment": true,
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "python.terminal.activateEnvInCurrentTerminal": true,
   "editor.formatOnSave": true,
   "jupyter.askForKernelRestart": false
 }
 ```
 
-> Sur Windows, remplace `python.defaultInterpreterPath` par `.\.venv\Scripts\python.exe` (chemin relatif au dossier ouvert).
+> Sur Windows, remplace `python.defaultInterpreterPath` par `${workspaceFolder}\.venv\Scripts\python.exe`.
 
 Tu es prêt·e : passe au [module 01 — fondamentaux de Python](../01-fondamentaux/README.md).
