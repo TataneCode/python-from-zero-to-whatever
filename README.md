@@ -26,6 +26,7 @@ Parcours d'apprentissage guidé, construit à partir de la roadmap [roadmap.sh �
 | [12 — Dashboards](12-dashboards/README.md) | Streamlit, Dash, Power BI/Tableau (aperçu) |
 | [13 — Big data & pipelines](13-big-data-pipelines/README.md) | Dask, PySpark, Airflow (aperçus) |
 | [14 — Sujets avancés](14-sujets-avances/README.md) | POO, SciPy/scikit-learn, géospatial (GeoPandas) |
+| [15 — Réseaux de neurones](15-reseaux-neurones/README.md) | neurone, tenseurs, backpropagation from scratch, MLPClassifier scikit-learn |
 
 ## 🛠️ Projets solo (à faire sans IA)
 

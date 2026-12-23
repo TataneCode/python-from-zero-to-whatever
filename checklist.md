@@ -260,8 +260,20 @@ Coche chaque case au fur et à mesure : `- [x]`. Les exercices sont ceux des le�
 
 ## Bonus — ton premier réseau de neurones
 
-Objectif final du parcours : concevoir un exemple de réseau neuronal. Après le module 14 :
+Objectif final du parcours : concevoir un exemple de réseau neuronal. Le [module 15](15-reseaux-neurones/README.md) prépare ces exercices.
 
-- [ ] Entraîner un `MLPClassifier` scikit-learn sur le dataset `iris` (ou `digits`) : split train/test, accuracy sur le test
-- [ ] Écrire un réseau feedforward **from scratch en NumPy** (1 couche cachée, ReLU, softmax, cross-entropy, backpropagation manuelle) et l'entraîner sur un petit dataset (ex. XOR ou `digits` réduit)
-- [ ] Tracer la courbe de loss au fil des époques et vérifier qu'elle diminue
+### [Neurones 1 — Neurone et tenseurs](15-reseaux-neurones/01-neurone-tenseurs.md)
+- [ ] Crée une couche dense avec 8 exemples de 4 features et 3 neurones (ReLU) ; affiche la forme de `Z` et de `A`
+- [ ] Implémente la sigmoïde sur un vecteur `z` et compare ses valeurs à ReLU sur les mêmes entrées
+- [ ] Vérifie que `b` doit avoir `n_neurones` éléments : que se passe-t-il avec un biais de taille différente ?
+
+### [Neurones 2 — Descente de gradient et backpropagation](15-reseaux-neurones/02-gradient-backprop.md)
+- [ ] Entraîne le réseau from scratch sur XOR (graine 42) : la loss passe de ~0.69 à moins de 0.01 et les 4 prédictions sont correctes
+- [ ] Varie le learning rate (`0.01`, `0.1`, `1.0`) et observe la vitesse de convergence
+- [ ] Trace la liste `losses` avec matplotlib et vérifie qu'elle diminue au fil des époques
+
+### [Neurones 3 — MLPClassifier avec scikit-learn](15-reseaux-neurones/03-sklearn-mlp.md)
+- [ ] Entraîne le MLP sur iris (`hidden_layer_sizes=(8,)`) et affiche l'accuracy sur le test
+- [ ] Compare `(8,)`, `(16,)` et `(32,)` en accuracy et temps d'entraînement
+- [ ] Trace `modele.loss_curve_` avec matplotlib et vérifie qu'elle diminue
+- [ ] Bonus : refais l'exercice 1 avec `load_digits()`

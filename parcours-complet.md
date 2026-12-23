@@ -34,6 +34,7 @@ Parcours d'apprentissage guidé, construit à partir de la roadmap [roadmap.sh �
 | [12 — Dashboards](#12-dashboards-et-outils-bi) | Streamlit, Dash, Power BI/Tableau (aperçu) |
 | [13 — Big data & pipelines](#13-big-data-et-pipelines-de-donnees-apercu) | Dask, PySpark, Airflow (aperçus) |
 | [14 — Sujets avancés](#14-sujets-avances-apercus) | POO, SciPy/scikit-learn, géospatial (GeoPandas) |
+| [15 — Réseaux de neurones](#15-reseaux-de-neurones) | neurone, tenseurs, backpropagation from scratch, MLPClassifier scikit-learn |
 
 ## 🛠️ Projets solo (à faire sans IA) {#projets-solo-a-faire-sans-ia}
 
@@ -4218,3 +4219,297 @@ Automatise la production d'un **rapport hebdomadaire** :
 - Envoyer le rapport par email (`smtplib`) — ou simplement l'ouvrir dans un dashboard Streamlit qui liste les rapports archivés.
 - Version « pro » : remplacer cron par un DAG Airflow minimal (module 13).
 - Historique : un graphique de l'évolution des températures moyennes semaine après semaine.
+
+---
+
+<!-- source : 15-reseaux-neurones/README.md -->
+
+# 15 — Réseaux de neurones {#15-reseaux-de-neurones}
+
+Objectif final du parcours : comprendre comment fonctionne un réseau de neurones et en construire un exemple, **from scratch en NumPy** puis avec scikit-learn.
+
+Prérequis : [04 — NumPy](#04-numpy-le-calcul-numerique-vectorise) (tenseurs, produit matriciel) et [14 — Sujets avancés](#14-sujets-avances-apercus) (premier modèle sklearn).
+
+## Leçons {#lecons-11}
+
+1. [Neurone et tenseurs](#neurones-1-neurone-et-tenseurs) — poids, biais, fonctions d'activation, couche dense vectorisée.
+2. [Descente de gradient et backpropagation](#neurones-2-descente-de-gradient-et-backpropagation) — fonction de coût, gradients, réseau from scratch sur XOR.
+3. [MLPClassifier avec scikit-learn](#neurones-3-mlpclassifier-avec-scikit-learn) — entraîner un MLP sur iris, accuracy, courbe de loss.
+
+```bash
+pip install numpy scikit-learn matplotlib
+```
+
+Ces leçons préparent les exercices du bonus « ton premier réseau de neurones » de `checklist.md`.
+
+---
+
+<!-- source : 15-reseaux-neurones/01-neurone-tenseurs.md -->
+
+# Neurones 1 — Neurone et tenseurs {#neurones-1-neurone-et-tenseurs}
+
+## Objectifs {#objectifs-7}
+
+- Comprendre le rôle d'un neurone : poids, biais, fonction d'activation.
+- Manipuler des tenseurs NumPy pour traiter plusieurs exemples à la fois.
+- Implémenter une couche dense (fully connected) vectorisée.
+
+## Le neurone : une somme pondérée {#le-neurone-une-somme-ponderee}
+
+Un neurone prend des entrées `x`, les multiplie par des **poids** `w`, ajoute un **biais** `b`, puis applique une **fonction d'activation** :
+
+```python
+import numpy as np
+
+x = np.array([2, 3, 5])       # features d'un exemple
+w = np.array([0.5, -1, 2])    # un poids par feature
+b = 0.1                       # un biais
+
+z = x @ w + b                 # 2*0.5 + 3*(-1) + 5*2 + 0.1
+print(z)                      # 8.1
+```
+
+- `z` est la **sortie pré-activation**.
+- Les poids s'apprennent pendant l'entraînement (leçon 2) ; ici ils sont choisis à la main.
+- `@` est le produit matriciel NumPy (voir leçon 04).
+
+## Fonctions d'activation {#fonctions-d-activation}
+
+Sans activation, empiler des couches reviendrait à une seule couche linéaire : l'activation introduit de la **non-linéarité**.
+
+```python
+z = np.array([-2.0, -0.5, 0.0, 0.5, 2.0])
+
+relu = np.maximum(0, z)               # garde le positif, zéro sinon
+sigmoid = 1 / (1 + np.exp(-z))        # compresse dans ]0, 1[
+
+print(relu)                           # [0.  0.  0.  0.5 2. ]
+print(np.round(sigmoid, 3))           # [0.119 0.378 0.5   0.622 0.881]
+```
+
+Pour la **classification multi-classes**, on utilise le **softmax** en sortie : il transforme des scores en probabilités qui somment à 1.
+
+```python
+logits = np.array([2.0, 1.0, 0.1])
+probas = np.exp(logits) / np.sum(np.exp(logits))
+
+print(np.round(probas, 3))            # [0.659 0.242 0.099]
+print(probas.sum())                   # 1.0
+```
+
+> En pratique, on soustrait le max avant l'exponentielle pour éviter les débordements numériques : `np.exp(logits - logits.max())`. La leçon 2 utilise cette version stable.
+
+## Couche dense vectorisée {#couche-dense-vectorisee}
+
+On traite un **batch** d'exemples à la fois : `X` est une matrice `(n_exemples, n_features)`, `W` une matrice `(n_features, n_neurones)`.
+
+```python
+rng = np.random.default_rng(42)
+
+X = rng.normal(size=(4, 3))     # 4 exemples, 3 features
+W = rng.normal(size=(3, 5))     # 3 features -> 5 neurones
+b = np.zeros(5)                 # un biais par neurone
+
+Z = X @ W + b                   # (4, 5) : le biais est diffusé (broadcasting)
+A = np.maximum(0, Z)            # ReLU élément par élément
+
+print(Z.shape)                  # (4, 5)
+print(A.shape)                  # (4, 5)
+```
+
+- `X @ W` projette chaque exemple sur les `n_neurones` colonnes de `W`.
+- `b` a `5` éléments : NumPy le diffuse sur les `4` lignes (broadcasting, leçon 04).
+- `A` sera l'entrée de la couche suivante : on empile les couches.
+
+Leçon suivante : [Neurones 2 — Descente de gradient et backpropagation](#neurones-2-descente-de-gradient-et-backpropagation).
+
+## Exercices (à faire seul) {#exercices-a-faire-seul-37}
+
+1. Crée une couche dense avec 8 exemples de 4 features et 3 neurones (ReLU) ; affiche la forme de `Z` et de `A`.
+2. Implémente la sigmoïde sur un vecteur `z` et compare ses valeurs à ReLU sur les mêmes entrées.
+3. Vérifie que `b` doit avoir `n_neurones` éléments : que se passe-t-il si tu donnes un biais de taille différente ?
+
+## Pour aller plus loin {#pour-aller-plus-loin-40}
+
+- [NumPy : quickstart officiel](https://numpy.org/doc/stable/user/quickstart.html)
+- [3Blue1Brown — Neural networks (vidéos)](https://www.3blue1brown.com/topics/neural-networks)
+
+---
+
+<!-- source : 15-reseaux-neurones/02-gradient-backprop.md -->
+
+# Neurones 2 — Descente de gradient et backpropagation {#neurones-2-descente-de-gradient-et-backpropagation}
+
+## Objectifs {#objectifs-8}
+
+- Définir une fonction de coût (cross-entropy) et comprendre qu'on la minimise.
+- Implémenter une descente de gradient.
+- Calculer les gradients d'un réseau from scratch (backpropagation) et l'entraîner sur XOR.
+
+## Pourquoi XOR ? {#pourquoi-xor}
+
+Le dataset XOR n'est **pas linéairement séparable** : aucune couche unique ne peut le résoudre. Il faut au moins une **couche cachée** pour apprendre des frontières non linéaires.
+
+| Entrée | Cible (one-hot, 2 classes) |
+|---|---|
+| `[0, 0]` | `[1, 0]` |
+| `[0, 1]` | `[0, 1]` |
+| `[1, 0]` | `[0, 1]` |
+| `[1, 1]` | `[1, 0]` |
+
+## Fonction de coût : cross-entropy {#fonction-de-cout-cross-entropy}
+
+Avec une sortie **softmax** (probabilités `A2`, forme `(n_exemples, 2)`) et des cibles **one-hot** (`Y`, même forme), on utilise la cross-entropy : on pénalise fortement les mauvaises probabilités, avec `loss = -np.mean(np.sum(Y * np.log(A2 + 1e-12), axis=1))`.
+
+- On somme sur les classes, puis on moyenne sur les exemples.
+- `1e-12` évite `log(0)` si une probabilité vaut exactement 0.
+- Objectif de l'entraînement : faire **diminuer** cette loss.
+
+## Descente de gradient et backpropagation {#descente-de-gradient-et-backpropagation}
+
+La **descente de gradient** met à jour chaque poids dans le sens qui réduit la loss : `W = W - lr * dW`, où `lr` est le *learning rate* et `dW` le gradient.
+
+La **backpropagation** calcule ces gradients en remontant le réseau de la sortie vers l'entrée. Pour une couche dense avec ReLU en caché et softmax + cross-entropy en sortie, les formules se simplifient :
+
+| Gradient | Formule |
+|---|---|
+| `dZ2` (sortie) | `(A2 - Y) / n` |
+| `dW2`, `db2` | `A1.T @ dZ2`, `dZ2.sum(axis=0)` |
+| `dZ1` (cachée) | `(dZ2 @ W2.T) * (Z1 > 0)` — dérivée de ReLU |
+| `dW1`, `db1` | `X.T @ dZ1`, `dZ1.sum(axis=0)` |
+
+## Réseau from scratch sur XOR {#reseau-from-scratch-sur-xor}
+
+Exemple complet : une couche cachée de 4 neurones (ReLU), une sortie softmax (2 classes), entraîné 5 000 époques.
+
+```python
+import numpy as np
+
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+Y = np.array([[1, 0], [0, 1], [0, 1], [1, 0]])  # cibles one-hot
+
+rng = np.random.default_rng(42)
+W1 = rng.normal(size=(2, 4))     # 2 features -> 4 neurones cachés
+b1 = np.zeros((1, 4))
+W2 = rng.normal(size=(4, 2))     # 4 neurones cachés -> 2 sorties
+b2 = np.zeros((1, 2))
+
+lr = 0.5                         # learning rate
+n = len(X)
+losses = []
+
+for epoch in range(5000):
+    # --- Forward pass ---
+    Z1 = X @ W1 + b1
+    A1 = np.maximum(0, Z1)       # ReLU (couche cachée)
+    Z2 = A1 @ W2 + b2
+    exp_z = np.exp(Z2 - Z2.max(axis=1, keepdims=True))  # stabilité numérique
+    A2 = exp_z / exp_z.sum(axis=1, keepdims=True)       # softmax
+
+    # --- Fonction de coût : cross-entropy ---
+    loss = -np.mean(np.sum(Y * np.log(A2 + 1e-12), axis=1))
+    losses.append(loss)
+
+    # --- Backward pass : gradients ---
+    dZ2 = (A2 - Y) / n
+    dW2 = A1.T @ dZ2
+    db2 = dZ2.sum(axis=0)
+    dZ1 = (dZ2 @ W2.T) * (Z1 > 0)  # dérivée de ReLU
+    dW1 = X.T @ dZ1
+    db1 = dZ1.sum(axis=0)
+
+    # --- Descente de gradient ---
+    W1 -= lr * dW1
+    b1 -= lr * db1
+    W2 -= lr * dW2
+    b2 -= lr * db2
+
+    if epoch % 1000 == 0:
+        print(f"epoch {epoch:4d} : loss = {loss:.4f}")
+
+print("Prédictions :", A2.argmax(axis=1))   # [0 1 1 0]
+print("Cibles      :", Y.argmax(axis=1))    # [0 1 1 0]
+```
+
+Avec la graine 42, la loss descend de ~0.69 à moins de 0.01 et les 4 prédictions sont correctes.
+
+Leçon suivante : [Neurones 3 — MLPClassifier avec scikit-learn](#neurones-3-mlpclassifier-avec-scikit-learn).
+
+## Exercices (à faire seul) {#exercices-a-faire-seul-38}
+
+1. Entraîne le réseau sur XOR avec la graine 42 ; vérifie que la loss passe de ~0.69 à moins de 0.01 et que les 4 prédictions sont correctes.
+2. Varie le learning rate (`0.01`, `0.1`, `1.0`) : que observes-tu sur la vitesse de convergence ? Un `lr` trop grand peut-il bloquer l'apprentissage ?
+3. Trace la liste `losses` avec matplotlib et vérifie qu'elle diminue au fil des époques.
+
+## Pour aller plus loin {#pour-aller-plus-loin-41}
+
+- [3Blue1Brown — Neural networks (dont backpropagation)](https://www.3blue1brown.com/topics/neural-networks)
+- [Wikipedia — Backpropagation](https://en.wikipedia.org/wiki/Backpropagation)
+
+---
+
+<!-- source : 15-reseaux-neurones/03-sklearn-mlp.md -->
+
+# Neurones 3 — MLPClassifier avec scikit-learn {#neurones-3-mlpclassifier-avec-scikit-learn}
+
+## Objectifs {#objectifs-9}
+
+- Entraîner un `MLPClassifier` sur un dataset classique (iris, digits).
+- Évaluer un modèle avec un split train/test et l'accuracy.
+- Tracer la courbe de loss avec `loss_curve_`.
+
+## Rappel : l'API fit/predict {#rappel-l-api-fit-predict}
+
+Comme pour la régression linéaire du [module 14](#avance-2-scipy-et-scikit-learn-apercu), le pattern sklearn est identique : `fit` pour entraîner, `predict` pour prédire. `MLPClassifier` ajoute juste la notion d'**architecture** (`hidden_layer_sizes`).
+
+## Premier MLP sur iris {#premier-mlp-sur-iris}
+
+```python
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import accuracy_score
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+modele = MLPClassifier(hidden_layer_sizes=(8,), max_iter=2000, random_state=42)
+modele.fit(X_train, y_train)
+
+print("Accuracy test :", accuracy_score(y_test, modele.predict(X_test)))
+# Accuracy test : 1.0
+```
+
+- `hidden_layer_sizes=(8,)` : une couche cachée de 8 neurones. La virgule dans `(8,)` est indispensable pour écrire un tuple à un élément.
+- `max_iter=2000` : nombre maximal d'époques. Sans cela, l'optimiseur adam peut s'arrêter avant la convergence (`ConvergenceWarning`) ; augmente `max_iter` si tu le vois.
+- `random_state=42` : résultat reproductible.
+
+Autres datasets prêts à l'emploi : `load_digits()` (chiffres 8×8), `load_breast_cancer()`.
+
+## Courbe de loss {#courbe-de-loss}
+
+`modele.loss_curve_` contient la loss à chaque itération d'entraînement :
+
+```python
+import matplotlib.pyplot as plt
+
+plt.plot(modele.loss_curve_)
+plt.xlabel("Itération")
+plt.ylabel("Loss")
+plt.title("Courbe de loss — MLPClassifier")
+plt.show()
+```
+
+Une loss qui **diminue** signale un apprentissage qui progresse. Pour sauvegarder la figure au lieu de l'afficher : `plt.savefig("loss.png")`.
+
+## Exercices (à faire seul) {#exercices-a-faire-seul-39}
+
+1. Entraîne le MLP sur iris avec `hidden_layer_sizes=(8,)` ; affiche l'accuracy sur le test.
+2. Compare `(8,)`, `(16,)` et `(32,)` : l'accuracy change-t-elle ? Le temps d'entraînement aussi ?
+3. Trace `modele.loss_curve_` avec matplotlib et vérifie qu'elle diminue.
+4. Bonus : refais l'exercice 1 avec `load_digits()`.
+
+## Pour aller plus loin {#pour-aller-plus-loin-42}
+
+- [scikit-learn : MLPClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html)
+- [scikit-learn : réseau de neurones supervisé](https://scikit-learn.org/stable/modules/neural_networks_supervised.html)
