@@ -61,4 +61,4 @@ df.iloc[0]           # première ligne (position)
 ## Pour aller plus loin
 
 - [Pandas : 10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html)
-- [DataFrame vs Series](https://pandas.pydata.org/docs/getting_started/basics.html)
+- [DataFrame vs Series](https://pandas.pydata.org/docs/user_guide/dsintro.html)

@@ -42,7 +42,7 @@ except requests.exceptions.Timeout:
 |---|---|---|
 | Open-Meteo | météo mondiale, sans clé | `https://api.open-meteo.com/v1/forecast?latitude=48.85&longitude=2.35&current=temperature_2m` |
 | REST Countries | pays du monde | `https://restcountries.com/v3.1/name/france` |
-| JSONPlaceholder | données de test (posts, users...) | `https://jsonplaceholder.com/posts/1` |
+| JSONPlaceholder | données de test (posts, users...) | `https://jsonplaceholder.typicode.com/posts/1` |
 | PokeAPI | Pokémon | `https://pokeapi.co/api/v2/pokemon/ditto` |
 | Open Library | livres | `https://openlibrary.org/search.json?q=python` |
 

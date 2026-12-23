@@ -26,7 +26,7 @@ Ces mini-projets sont conçus pour être faits **seul**, dans l'ordre, en t'appu
 ## Données utilisables sans clé API
 
 - Tes propres données (dépenses, notes, livres lus...).
-- [Open-Meteo](https://open-meteo.com/en/docs) (météo, sans clé), [REST Countries](https://restcountries.com/), [JSONPlaceholder](https://jsonplaceholder.com/), [PokeAPI](https://pokeapi.co/).
+- [Open-Meteo](https://open-meteo.com/en/docs) (météo, sans clé), [REST Countries](https://restcountries.com/), [JSONPlaceholder](https://jsonplaceholder.typicode.com/), [PokeAPI](https://pokeapi.co/).
 - [books.toscrape.com](https://books.toscrape.com/) (site d'entraînement au scraping).
 - Jeux de données seaborn/plotly (`sns.load_dataset`, `px.data.*`).
 - [data.gouv.fr](https://www.data.gouv.fr/) et [Kaggle](https://www.kaggle.com/datasets) (téléchargement manuel).
