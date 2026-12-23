@@ -74,6 +74,6 @@ con.close()
 ## Pour aller plus loin
 
 - [DuckDB : documentation](https://duckdb.org/docs/)
-- [DuckDB + pandas](https://duckdb.org/docs/guides/python/pandas.html)
+- [DuckDB + pandas](https://duckdb.org/docs/stable/clients/python/overview)
 
 Module suivant : [11 — Polars](../11-polars/README.md).

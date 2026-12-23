@@ -1347,7 +1347,7 @@ df.iloc[0]           # première ligne (position)
 ## Pour aller plus loin {#pour-aller-plus-loin-8}
 
 - [Pandas : 10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html)
-- [DataFrame vs Series](https://pandas.pydata.org/docs/getting_started/basics.html)
+- [DataFrame vs Series](https://pandas.pydata.org/docs/user_guide/dsintro.html)
 
 
 ---
@@ -2666,7 +2666,7 @@ except requests.exceptions.Timeout:
 |---|---|---|
 | Open-Meteo | météo mondiale, sans clé | `https://api.open-meteo.com/v1/forecast?latitude=48.85&longitude=2.35&current=temperature_2m` |
 | REST Countries | pays du monde | `https://restcountries.com/v3.1/name/france` |
-| JSONPlaceholder | données de test (posts, users...) | `https://jsonplaceholder.com/posts/1` |
+| JSONPlaceholder | données de test (posts, users...) | `https://jsonplaceholder.typicode.com/posts/1` |
 | PokeAPI | Pokémon | `https://pokeapi.co/api/v2/pokemon/ditto` |
 | Open Library | livres | `https://openlibrary.org/search.json?q=python` |
 
@@ -3155,7 +3155,7 @@ con.close()
 ## Pour aller plus loin {#pour-aller-plus-loin-30}
 
 - [DuckDB : documentation](https://duckdb.org/docs/)
-- [DuckDB + pandas](https://duckdb.org/docs/guides/python/pandas.html)
+- [DuckDB + pandas](https://duckdb.org/docs/stable/clients/python/overview)
 
 Module suivant : [11 — Polars](#11-polars-l-alternative-rapide-a-pandas).
 
@@ -3853,7 +3853,7 @@ Ces mini-projets sont conçus pour être faits **seul**, dans l'ordre, en t'appu
 ## Données utilisables sans clé API {#donnees-utilisables-sans-cle-api}
 
 - Tes propres données (dépenses, notes, livres lus...).
-- [Open-Meteo](https://open-meteo.com/en/docs) (météo, sans clé), [REST Countries](https://restcountries.com/), [JSONPlaceholder](https://jsonplaceholder.com/), [PokeAPI](https://pokeapi.co/).
+- [Open-Meteo](https://open-meteo.com/en/docs) (météo, sans clé), [REST Countries](https://restcountries.com/), [JSONPlaceholder](https://jsonplaceholder.typicode.com/), [PokeAPI](https://pokeapi.co/).
 - [books.toscrape.com](https://books.toscrape.com/) (site d'entraînement au scraping).
 - Jeux de données seaborn/plotly (`sns.load_dataset`, `px.data.*`).
 - [data.gouv.fr](https://www.data.gouv.fr/) et [Kaggle](https://www.kaggle.com/datasets) (téléchargement manuel).
