@@ -75,7 +75,7 @@ jobs:
             --workdir /data \
             pandoc/core:3.6 \
             parcours-complet.md \
-            --output parcours-complet.epub \
+            --output 'Python 0 to whatever.epub' \
             --toc \
             --toc-depth=3 \
             --epub-chapter-level=1 \
@@ -85,12 +85,12 @@ jobs:
 
       - name: Vérifier que l'EPUB est valide
         run: |
-          ls -lh parcours-complet.epub
-          test "$(unzip -p parcours-complet.epub mimetype)" = "application/epub+zip"
+          ls -lh 'Python 0 to whatever.epub'
+          test "$(unzip -p 'Python 0 to whatever.epub' mimetype)" = "application/epub+zip"
           python3 - <<'PY'
           import posixpath, re, sys, zipfile
           import xml.etree.ElementTree as ET
-          z = zipfile.ZipFile("parcours-complet.epub")
+          z = zipfile.ZipFile("Python 0 to whatever.epub")
           names = set(z.namelist())
           ids = {}
           xml_errors = []
@@ -133,7 +133,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: parcours-complet-epub
-          path: parcours-complet.epub
+          path: 'Python 0 to whatever.epub'
           retention-days: 90
 
       - name: Publier l'EPUB dans la release latest-epub
@@ -145,4 +145,4 @@ jobs:
           else
             gh release create latest-epub --title "Parcours complet Python — EPUB" --notes "EPUB généré automatiquement avec Pandoc depuis parcours-complet.md à chaque merge sur main."
           fi
-          gh release upload latest-epub parcours-complet.epub --clobber
+          gh release upload latest-epub 'Python 0 to whatever.epub' --clobber
