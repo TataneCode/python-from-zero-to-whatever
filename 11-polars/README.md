@@ -1,6 +1,6 @@
 # 11 — Polars : l'alternative rapide à pandas
 
-[Polars](https://pola-rs.github.io/polars-book/) est une bibliothèque DataFrame écrite en Rust, pensée pour la **performance** sur les gros volumes (lecture par morceaux, exécution parallèle, requêtes optimisées « lazy »).
+[Polars](https://docs.pola.rs/) est une bibliothèque DataFrame écrite en Rust, pensée pour la **performance** sur les gros volumes (lecture par morceaux, exécution parallèle, requêtes optimisées « lazy »).
 
 ```bash
 pip install polars
@@ -73,7 +73,7 @@ df_pd = df_pl.to_pandas()
 |---|---|
 | écosystème immense (viz, ML, tutos) | fichiers > quelques Go, besoins de vitesse |
 | API très connue | syntaxe « expressions » à apprendre |
-| manipulación fine ligne par ligne | traitements vectorisés parallèles |
+| manipulation fine ligne par ligne | traitements vectorisés parallèles |
 
 ## Exercices (à faire seul)
 

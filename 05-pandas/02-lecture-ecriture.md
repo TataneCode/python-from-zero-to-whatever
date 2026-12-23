@@ -18,7 +18,7 @@ Options utiles de `read_csv` : `header=0`, `names=[...]`, `skiprows=n`, `encodin
 ## Lire depuis une URL
 
 ```python
-df = pd.read_csv("https://raw.githubusercontent.com/.../fichier.csv")
+df = pd.read_csv("https://raw.githubusercontent.com/user/depot/main/data/fichier.csv")  # URL factice : remplace par la tien
 ```
 
 ## Lire depuis une base SQL

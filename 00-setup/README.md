@@ -4,8 +4,9 @@ Avant toute leçon, prépare ta machine. L'ordre recommandé :
 
 1. [Installation sous Linux](linux.md) ou [sous Windows](windows.md) : Python 3 + pip + venv.
 2. [Configuration de VSCodium](vscodium.md) : l'IDE cible pour tout le parcours.
-3. Crée un dossier de projet dédié, par exemple `~/projets/python-data-analysis/`, et un environnement virtuel à l'intérieur (voir les guides OS).
-4. Installe les bibliothèques du parcours : `pip install -r requirements.txt` (fichier à la racine du dépôt).
+3. [Initie Git](git.md) : versionne ton code avec un commit par étape qui marche (indispensable pour les projets solo).
+4. Crée un dossier de projet dédié, par exemple `~/projets/python-data-analysis/`, et un environnement virtuel à l'intérieur (voir les guides OS).
+5. Installe les bibliothèques du parcours : `pip install -r requirements.txt` (fichier à la racine du dépôt).
 
 ## Vérification rapide
 

@@ -7,6 +7,7 @@ Parcours d'apprentissage guidé, construit à partir de la roadmap [roadmap.sh �
 1. [Setup Linux](00-setup/linux.md) ou [Setup Windows](00-setup/windows.md) : Python 3, pip, venv.
 2. [Configuration de VSCodium](00-setup/vscodium.md) (IDE cible du parcours).
 3. Installer les bibliothèques : `pip install -r requirements.txt` dans ton venv.
+4. [Initie Git](00-setup/git.md) pour versionner tes projets (un commit par étape qui marche).
 
 ## 📚 Les leçons (dans l'ordre de la roadmap)
 

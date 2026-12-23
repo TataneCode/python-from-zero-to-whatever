@@ -31,8 +31,8 @@ jointure = gpd.sjoin(points, regions, predicate="within")
 
 ```python
 import plotly.express as px
-fig = px.scatter_mapbox(df, lat="lat", lon="lon", size="population", hover_name="ville",
-                        mapbox_style="open-street-map", zoom=4)
+fig = px.scatter_map(df, lat="lat", lon="lon", size="population", hover_name="ville",
+                     map_style="open-street-map", zoom=4)
 fig.show()
 ```
 
@@ -43,6 +43,6 @@ fig.show()
 ## Pour aller plus loin
 
 - [GeoPandas](https://geopandas.org/)
-- [Roadmap GIS / géospatial](https://roadmap.sh/datastructures-and-algorithms) (section géo) — ou la roadmap Data Engineer.
+- [Roadmap Data Engineer](https://roadmap.sh/data-engineer) pour aller vers les pipelines et l'infra géo.
 
 Parcours terminé : place aux [projets solo](../projets/README.md) !

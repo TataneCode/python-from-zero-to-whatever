@@ -91,13 +91,13 @@ print("Prédictions :", A2.argmax(axis=1))   # [0 1 1 0]
 print("Cibles      :", Y.argmax(axis=1))    # [0 1 1 0]
 ```
 
-Avec la graine 42, la loss descend de ~0.69 à moins de 0.01 et les 4 prédictions sont correctes.
+Avec la graine 42, la loss descend de 0.79 à moins de 0.01 et les 4 prédictions sont correctes.
 
 Leçon suivante : [Neurones 3 — MLPClassifier avec scikit-learn](03-sklearn-mlp.md).
 
 ## Exercices (à faire seul)
 
-1. Entraîne le réseau sur XOR avec la graine 42 ; vérifie que la loss passe de ~0.69 à moins de 0.01 et que les 4 prédictions sont correctes.
+1. Entraîne le réseau sur XOR avec la graine 42 ; vérifie que la loss passe de 0.79 à moins de 0.01 et que les 4 prédictions sont correctes.
 2. Varie le learning rate (`0.01`, `0.1`, `1.0`) : que observes-tu sur la vitesse de convergence ? Un `lr` trop grand peut-il bloquer l'apprentissage ?
 3. Trace la liste `losses` avec matplotlib et vérifie qu'elle diminue au fil des époques.
 

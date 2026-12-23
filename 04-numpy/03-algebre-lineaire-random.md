@@ -37,7 +37,8 @@ rng.integers(0, 10, size=5)         # 5 entiers entre 0 et 9
 rng.random(5)                       # 5 flottants dans [0, 1)
 rng.normal(0, 1, size=1000)        # 1000 valeurs d'une loi normale centrée réduite
 rng.choice(["a", "b", "c"], size=10)  # tirages avec remise
-rng.shuffle(...)                    # mélange en place (sur un tableau)
+arr = np.arange(10)
+rng.shuffle(arr)                    # mélange en place (sur un tableau)
 ```
 
 Lois utiles en analyse : `normal`, `uniform`, `binomial`, `poisson`.

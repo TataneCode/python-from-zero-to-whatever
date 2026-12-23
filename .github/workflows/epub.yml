@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -14,7 +15,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  verifications:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Vérifier que parcours-complet.md est à jour
+        run: python3 tools/generer_parcours.py --check
+
+      - name: Exécuter les snippets auto-contenus des leçons
+        run: python3 tools/test_snippets.py
+
   generer-epub:
+    # Publication de la release EPUB réserve aux push sur main / dispatch manuel
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer le dépôt

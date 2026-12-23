@@ -49,7 +49,8 @@ note = 15.5
 print(f"{nom} a eu {note}")            # Alice a eu 15.5
 print(f"{nom} a eu {note:.1f}")        # Alice a eu 15.5 (1 décimale)
 print(f"{note:.2f}")                   # 15.50
-print(f"{1234567:,}")                  # 1,234,567 (séparateur de milliers, selon locale)
+print(f"{1234567:,}")                  # 1,234,567 (séparateur de milliers, toujours la virgule)
+print(f"{1234567:n}")                  # sensible à la locale (ex. 1 234 567 en France)
 print(f"{0.95:.0%}")                   # 95% (pourcentage)
 ```
 

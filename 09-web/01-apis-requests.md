@@ -82,7 +82,7 @@ print(df.head())
 
 1. Récupère la météo actuelle de 3 villes avec Open-Meteo et affiche température + vent.
 2. Interroge REST Countries pour obtenir capitale, population et superficie de la France ; mets-les dans un DataFrame.
-3. Récupère les 10 premiers posts de JSONPlaceholder, eksttrais `userId` et `title`, compte les posts par utilisateur.
+3. Récupère les 10 premiers posts de JSONPlaceholder, extrais `userId` et `title`, compte les posts par utilisateur.
 4. Ajoute un `time.sleep(1)` entre les appels d'une boucle de 5 requêtes (bonne pratique).
 
 ## Pour aller plus loin

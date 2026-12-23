@@ -53,7 +53,7 @@ duckdb.sql("""
 ```python
 con = duckdb.connect("data/analytics.duckdb")
 con.execute("CREATE TABLE ventes AS SELECT * FROM 'data/ventes.csv'")
-con.execute("INSERT INTO ventes VALUES (...)").df()
+con.execute("INSERT INTO ventes VALUES (1, 'A', 10, 99.5)")   # une ligne ; .df() seulement pour un SELECT
 con.close()
 ```
 

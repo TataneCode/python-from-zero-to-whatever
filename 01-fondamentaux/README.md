@@ -9,6 +9,7 @@ Avant d'analyser des données, il faut maîtriser les bases du langage. Ce modul
 3. [Contrôle de flux](03-controle-flux.md) — conditions `if/elif/else`, boucles `for`/`while`, `break`/`continue`.
 4. [Fonctions](04-fonctions.md) — définition, `*args`/`**kwargs`, fonctions lambda, fonctions intégrées utiles, fonctions vs méthodes.
 5. [Compréhensions et manipulation de chaînes](05-comprehensions-chaines.md) — list comprehensions, `print`, opérations courantes sur les strings.
+6. [Gestion des erreurs](06-gestion-erreurs.md) — `try`/`except`, exceptions fréquentes, `raise`.
 
 ## À la fin du module tu sauras
 
